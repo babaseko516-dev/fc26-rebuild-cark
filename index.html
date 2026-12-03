@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FC 26 Kariyer Rebuild — Takım & 11 Mevki Çarkı</title>
+  <title>FC 26 Kariyer Rebuild — Çift Çark & Kadro Kurucu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -14,36 +14,55 @@
       min-height: 100vh;
     }
     .sport-font { font-family: 'Chakra Petch', sans-serif; }
+    .pitch-bg {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 54px, transparent 56px),
+        linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px),
+        linear-gradient(180deg, #064e3b 0%, #065f46 50%, #047857 100%);
+      background-size: 100% 100%, 100% 50%, 100% 100%;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-400 selection:text-slate-950">
 
-  <header class="border-b border-white/10 bg-slate-950/80 backdrop-blur-xl sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <header class="border-b border-white/10 bg-slate-950/85 backdrop-blur-xl sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20">
-          🎡
+          ⚽
         </div>
         <div>
-          <h1 class="sport-font text-lg md:text-2xl font-bold uppercase tracking-wide text-white">FC 26 Rebuild — Çift Çark</h1>
-          <p class="text-xs text-slate-400">1. Adım: Takım Çek • 2. Adım: Takımın 11 Mevkisinden Birini Çek</p>
+          <h1 class="sport-font text-lg md:text-2xl font-bold uppercase tracking-wide text-white">FC 26 Rebuild Arena</h1>
+          <p class="text-[11px] text-slate-400">Takım & Mevki Çarkı + 2 Takımlı Otomatik Kadro Kurucu</p>
         </div>
+      </div>
+
+      <!-- ANA SAYFA GEÇİŞ SEKMELERİ -->
+      <div class="flex items-center gap-2 bg-slate-900 p-1 rounded-2xl border border-white/10">
+        <button id="navWheelBtn" onclick="switchMainView('wheel')"
+          class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition">
+          🎡 Çift Çark (Takım & Mevki)
+        </button>
+        <button id="navSquadBtn" onclick="switchMainView('squad')"
+          class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+          🏟️ Kadro Kurucu (2 Takım)
+        </button>
       </div>
 
       <div class="flex items-center gap-2">
         <button onclick="resetAllPools()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-amber-300 transition">
-          🔄 Geçmişi & Çarkı Sıfırla
+          🔄 Çarkı Sıfırla
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- ==================== BÖLÜM 1: ÇİFT ÇARK ==================== -->
+  <main id="wheelSection" class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
     <!-- SOL PANEL: ÇARK -->
     <section class="lg:col-span-7 bg-slate-900/75 border border-white/10 rounded-3xl p-5 flex flex-col items-center shadow-2xl space-y-4">
 
-      <!-- AŞAMA GÖSTERGESİ -->
       <div class="w-full grid grid-cols-2 gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-white/10 text-xs font-extrabold">
         <div id="stage1Pill" class="py-2 px-3 rounded-xl text-center bg-sky-500 text-slate-950 transition">
           1️⃣ TAKIM ÇARKI
@@ -53,7 +72,6 @@
         </div>
       </div>
 
-      <!-- HAVUZ SEÇİCİ (SADECE TAKIM ÇARKINDA AKTİF) -->
       <div id="poolSelectorBar" class="w-full flex flex-wrap items-center justify-center gap-2">
         <button onclick="setMode('UCL')" id="btn_UCL"
           class="mode-btn px-4 py-2 rounded-2xl text-xs font-bold bg-slate-950 border border-white/10 text-slate-300 hover:text-white transition">
@@ -69,7 +87,6 @@
         </button>
       </div>
 
-      <!-- MEVKİ ÇARKI ÜST BİLGİ BANDI -->
       <div id="positionHeaderBar" class="hidden w-full bg-amber-500/15 border border-amber-400/40 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2">
         <div>
           <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Seçilen Kulüp</div>
@@ -81,18 +98,16 @@
         </button>
       </div>
 
-      <!-- AKTİF OYUNCU GÖSTERGESİ -->
       <div class="w-full bg-slate-950/90 border border-white/10 rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs">
         <span class="text-slate-400">Sıradaki Menajer:</span>
         <span id="activeManagerBadge" class="sport-font text-sm font-bold text-emerald-300 uppercase">Kaan</span>
         <span id="remainingCountBadge" class="text-slate-400 font-semibold">Havuz: 72 takım</span>
       </div>
 
-      <!-- ÇARK ALANI -->
       <div class="relative flex items-center justify-center my-1">
         <div class="absolute -top-3 z-10 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[26px] border-t-emerald-400 drop-shadow-[0_4px_8px_rgba(16,185,129,0.7)]"></div>
 
-        <canvas id="wheelCanvas" width="440" height="440" class="max-w-full h-auto rounded-full shadow-[0_0_50px_rgba(14,165,233,0.2)] border-4 border-slate-800"></canvas>
+        <canvas id="wheelCanvas" width="430" height="430" class="max-w-full h-auto rounded-full shadow-[0_0_50px_rgba(14,165,233,0.2)] border-4 border-slate-800"></canvas>
 
         <button id="spinBtn" onclick="spinWheel()"
           class="absolute w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 hover:scale-105 active:scale-95 text-slate-950 font-black sport-font text-sm uppercase tracking-wider shadow-xl border-4 border-slate-950 transition cursor-pointer">
@@ -100,15 +115,18 @@
         </button>
       </div>
 
-      <!-- SONUÇ KARTI -->
       <div id="resultBox" class="w-full bg-slate-950/90 border border-emerald-400/30 rounded-2xl p-4 text-center space-y-2">
         <div id="resultComp" class="text-[11px] font-bold uppercase tracking-widest text-sky-400">1. AŞAMA • TAKIM ÇARKI</div>
         <div id="resultTeam" class="sport-font text-2xl md:text-3xl font-bold text-white">Çarkı Çevir ve Takımını Çek!</div>
 
-        <div id="backActionWrap" class="hidden pt-1">
+        <div id="backActionWrap" class="hidden pt-1 flex flex-wrap items-center justify-center gap-2">
           <button onclick="returnToTeamWheel()"
-            class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 font-extrabold text-xs uppercase tracking-wide shadow-lg transition">
-            ↩️ Takım Çarkına Dön (Sıradaki Oyuncuya Geç)
+            class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 font-extrabold text-xs uppercase tracking-wide shadow-lg transition">
+            ↩️ Takım Çarkına Dön
+          </button>
+          <button onclick="switchMainView('squad')"
+            class="px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-amber-300 font-extrabold text-xs uppercase tracking-wide transition">
+            🏟️ Kadro Kurucuya Git
           </button>
         </div>
 
@@ -128,7 +146,6 @@
     <!-- SAĞ PANEL: OYUNCULAR & EŞLEŞMELER -->
     <section class="lg:col-span-5 space-y-5">
 
-      <!-- OYUNCU EKLEME -->
       <div class="bg-slate-900/75 border border-white/10 rounded-3xl p-5 space-y-3 shadow-xl">
         <h2 class="sport-font text-lg font-bold uppercase text-white">🎮 Kariyer Oyuncuları</h2>
         <div class="flex gap-2">
@@ -142,19 +159,139 @@
         <div id="playerChips" class="flex flex-wrap gap-1.5 pt-1"></div>
       </div>
 
-      <!-- ÇEKİLEN TAKIM + MEVKİ LİSTESİ -->
       <div class="bg-slate-900/75 border border-white/10 rounded-3xl p-5 space-y-3 shadow-xl">
         <div class="flex items-center justify-between">
           <h2 class="sport-font text-lg font-bold uppercase text-white">📋 Çekilen Takım & Mevkiler</h2>
-          <button onclick="clearHistory()" class="text-[11px] font-bold text-rose-400 hover:text-rose-300">Listeyi Temizle</button>
+          <button onclick="clearHistory()" class="text-[11px] font-bold text-rose-400 hover:text-rose-300">Temizle</button>
         </div>
-        <div id="historyList" class="space-y-2 max-h-[410px] overflow-y-auto pr-1"></div>
+        <p class="text-[11px] text-slate-400">Çekilen sonucu <strong>+ Takım A</strong> veya <strong>+ Takım B</strong> ile tek tıkla sahaya gönderebilirsin.</p>
+        <div id="historyList" class="space-y-2 max-h-[400px] overflow-y-auto pr-1"></div>
       </div>
 
     </section>
   </main>
 
+  <!-- ==================== BÖLÜM 2: 2 TAKIMLI FC 26 KADRO KURUCU ==================== -->
+  <section id="squadSection" class="hidden max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- ÜST KONTROL ÇUBUĞU -->
+    <div class="bg-slate-900/80 border border-white/10 rounded-3xl p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+      <div>
+        <h2 class="sport-font text-xl md:text-2xl font-bold uppercase text-white">🏟️ FC 26 Otomatik & Tek Tek Kadro Kurucu</h2>
+        <p class="text-xs text-slate-400">İki ayrı takım kur; ister oyuncuları listeden seçerek tek tek yerleştir, ister otomatik tamamla.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="text-xs font-bold text-slate-300">Diziliş:</label>
+        <select id="formationSelect" onchange="changeFormation()"
+          class="bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-emerald-300 focus:outline-none">
+          <option value="3-4-2-1">3-4-2-1 (3 Stoperli)</option>
+          <option value="3-5-2">3-5-2 (Çift Forvet)</option>
+          <option value="4-3-3">4-3-3 (Klasik)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- İKİ TAKIM SAHASI YAN YANA -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+      <!-- TAKIM A -->
+      <div class="bg-slate-900/80 border border-sky-400/25 rounded-3xl p-4 md:p-5 space-y-4 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-extrabold sport-font">TAKIM A</span>
+            <input id="teamANameInput" type="text" value="Kaan XI"
+              class="bg-slate-950 border border-white/10 rounded-xl px-3 py-1.5 text-sm font-extrabold text-white w-40 focus:border-sky-400 focus:outline-none" />
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="teamARating" class="px-3 py-1 rounded-xl bg-slate-950 border border-sky-400/30 sport-font text-xs font-bold text-sky-300">ORT: --</span>
+            <button onclick="autoFillSquad('A')" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">
+              ⚡ Otomatik Doldur
+            </button>
+            <button onclick="clearSquad('A')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300 transition">
+              Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <div id="pitchA" class="pitch-bg rounded-3xl border-2 border-emerald-300/25 p-3 md:p-4 min-h-[470px] flex flex-col justify-between gap-2"></div>
+      </div>
+
+      <!-- TAKIM B -->
+      <div class="bg-slate-900/80 border border-amber-400/25 rounded-3xl p-4 md:p-5 space-y-4 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-extrabold sport-font">TAKIM B</span>
+            <input id="teamBNameInput" type="text" value="Berk XI"
+              class="bg-slate-950 border border-white/10 rounded-xl px-3 py-1.5 text-sm font-extrabold text-white w-40 focus:border-amber-400 focus:outline-none" />
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="teamBRating" class="px-3 py-1 rounded-xl bg-slate-950 border border-amber-400/30 sport-font text-xs font-bold text-amber-300">ORT: --</span>
+            <button onclick="autoFillSquad('B')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+              ⚡ Otomatik Doldur
+            </button>
+            <button onclick="clearSquad('B')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300 transition">
+              Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <div id="pitchB" class="pitch-bg rounded-3xl border-2 border-emerald-300/25 p-3 md:p-4 min-h-[470px] flex flex-col justify-between gap-2"></div>
+      </div>
+
+    </div>
+
+    <!-- OYUNCU SEÇME VE TEKER TEKER YERLEŞTİRME PANELİ -->
+    <div class="bg-slate-900/85 border border-white/10 rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="sport-font text-lg font-bold uppercase text-white">🔍 FC 26 Oyuncu Havuzu & Tek Tek Yerleştirme</h3>
+          <p id="activeSlotHint" class="text-xs text-emerald-300">Sahadan bir pozisyon kutusuna tıkla veya aşağıdan hedef takım & mevki seçerek oyuncuyu yerleştir.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="targetTeamSelect" class="bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+            <option value="A">Hedef: Takım A</option>
+            <option value="B">Hedef: Takım B</option>
+          </select>
+          <select id="targetSlotSelect" class="bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-emerald-300"></select>
+        </div>
+      </div>
+
+      <!-- ARAMA + ÖZEL OYUNCU EKLEME -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+        <input id="fcSearchInput" type="text" oninput="renderPlayerPool()"
+          placeholder="Oyuncu, kulüp veya mevki ara... (ör. Mbappé, Yamal, Osimhen, Icardi, Galatasaray, ST, CB)"
+          class="md:col-span-6 bg-slate-950 border border-white/10 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none" />
+
+        <select id="fcPosFilter" onchange="renderPlayerPool()"
+          class="md:col-span-2 bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-200">
+          <option value="ALL">Tüm Mevkiler</option>
+          <option value="GK">Kaleci (GK)</option>
+          <option value="DEF">Defans (CB/RB/LB)</option>
+          <option value="MID">Orta Saha (CDM/CM/CAM)</option>
+          <option value="ATT">Hücum (ST/RW/LW)</option>
+        </select>
+
+        <div class="md:col-span-4 flex gap-1.5">
+          <input id="customPlayerName" type="text" placeholder="Özel oyuncu adı..."
+            class="flex-1 bg-slate-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
+          <input id="customPlayerOvr" type="number" min="50" max="99" value="84"
+            class="w-16 bg-slate-950 border border-white/10 rounded-xl px-2 py-2 text-xs text-center font-bold text-amber-300 focus:outline-none" />
+          <button onclick="assignCustomPlayer()" class="px-3 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold whitespace-nowrap">
+            + Yerleştir
+          </button>
+        </div>
+      </div>
+
+      <!-- OYUNCU KARTLARI LİSTESİ -->
+      <div id="fcPlayerGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
+    </div>
+
+  </section>
+
   <script>
+    // ==================== ÇARK VERİLERİ ====================
     const UCL_TEAMS = [
       "Arsenal", "Bayern Münih", "Liverpool", "Tottenham", "Barselona",
       "Chelsea", "Sporting Lizbon", "Manchester City", "Real Madrid", "İnter",
@@ -178,19 +315,239 @@
     ];
 
     const POSITIONS_11 = [
-      "Kaleci (GK)",
-      "Sağ Bek (RB)",
-      "Sağ Stoper (RCB)",
-      "Sol Stoper (LCB)",
-      "Sol Bek (LB)",
-      "Ön Libero (CDM)",
-      "Merkez Orta Saha (CM)",
-      "Ofansif Orta Saha (CAM)",
-      "Sağ Kanat (RW)",
-      "Sol Kanat (LW)",
-      "Santrfor (ST)"
+      "Kaleci (GK)", "Sağ Bek (RB)", "Sağ Stoper (RCB)", "Sol Stoper (LCB)",
+      "Sol Bek (LB)", "Ön Libero (CDM)", "Merkez Orta Saha (CM)",
+      "Ofansif Orta Saha (CAM)", "Sağ Kanat (RW)", "Sol Kanat (LW)", "Santrfor (ST)"
     ];
 
+    // ==================== FC 26 GENİŞ OYUNCU HAVUZU ====================
+    const FC26_PLAYERS = [
+      // Kaleciler (GK)
+      { name: "Gianluigi Donnarumma", pos: "GK", ovr: 89, club: "PSG" },
+      { name: "Thibaut Courtois", pos: "GK", ovr: 89, club: "Real Madrid" },
+      { name: "Alisson Becker", pos: "GK", ovr: 89, club: "Liverpool" },
+      { name: "Ederson", pos: "GK", ovr: 88, club: "Manchester City" },
+      { name: "Jan Oblak", pos: "GK", ovr: 88, club: "Atletico Madrid" },
+      { name: "Marc-André ter Stegen", pos: "GK", ovr: 88, club: "Barselona" },
+      { name: "Manuel Neuer", pos: "GK", ovr: 86, club: "Bayern Münih" },
+      { name: "Emiliano Martínez", pos: "GK", ovr: 87, club: "Aston Villa" },
+      { name: "Gregor Kobel", pos: "GK", ovr: 88, club: "Borussia Dortmund" },
+      { name: "Yann Sommer", pos: "GK", ovr: 87, club: "İnter" },
+      { name: "David Raya", pos: "GK", ovr: 85, club: "Arsenal" },
+      { name: "Diogo Costa", pos: "GK", ovr: 85, club: "Porto" },
+      { name: "Guglielmo Vicario", pos: "GK", ovr: 84, club: "Tottenham" },
+      { name: "Unai Simón", pos: "GK", ovr: 86, club: "Athletic Bilbao" },
+      { name: "Fernando Muslera", pos: "GK", ovr: 81, club: "Galatasaray" },
+      { name: "Dominik Livaković", pos: "GK", ovr: 81, club: "Fenerbahçe" },
+      { name: "Lucas Chevalier", pos: "GK", ovr: 83, club: "Lille" },
+      { name: "Mile Svilar", pos: "GK", ovr: 82, club: "Roma" },
+
+      // Stoperler (CB)
+      { name: "Virgil van Dijk", pos: "CB", ovr: 89, club: "Liverpool" },
+      { name: "William Saliba", pos: "CB", ovr: 88, club: "Arsenal" },
+      { name: "Rúben Dias", pos: "CB", ovr: 88, club: "Manchester City" },
+      { name: "Antonio Rüdiger", pos: "CB", ovr: 88, club: "Real Madrid" },
+      { name: "Alessandro Bastoni", pos: "CB", ovr: 87, club: "İnter" },
+      { name: "Gabriel Magalhães", pos: "CB", ovr: 87, club: "Arsenal" },
+      { name: "Marquinhos", pos: "CB", ovr: 87, club: "PSG" },
+      { name: "Ronald Araújo", pos: "CB", ovr: 86, club: "Barselona" },
+      { name: "Éder Militão", pos: "CB", ovr: 86, club: "Real Madrid" },
+      { name: "Jonathan Tah", pos: "CB", ovr: 86, club: "Leverkusen" },
+      { name: "Nico Schlotterbeck", pos: "CB", ovr: 85, club: "Borussia Dortmund" },
+      { name: "Cristian Romero", pos: "CB", ovr: 85, club: "Tottenham" },
+      { name: "Micky van de Ven", pos: "CB", ovr: 84, club: "Tottenham" },
+      { name: "Gleison Bremer", pos: "CB", ovr: 86, club: "Juventus" },
+      { name: "Pau Cubarsí", pos: "CB", ovr: 83, club: "Barselona" },
+      { name: "Dayot Upamecano", pos: "CB", ovr: 84, club: "Bayern Münih" },
+      { name: "Kim Min-jae", pos: "CB", ovr: 85, club: "Bayern Münih" },
+      { name: "Davinson Sánchez", pos: "CB", ovr: 82, club: "Galatasaray" },
+      { name: "Abdülkerim Bardakcı", pos: "CB", ovr: 80, club: "Galatasaray" },
+      { name: "Çağlar Söyüncü", pos: "CB", ovr: 80, club: "Fenerbahçe" },
+      { name: "Milan Škriniar", pos: "CB", ovr: 83, club: "Fenerbahçe" },
+      { name: "Gonçalo Inácio", pos: "CB", ovr: 83, club: "Sporting Lizbon" },
+      { name: "Ousmane Diomande", pos: "CB", ovr: 82, club: "Sporting Lizbon" },
+      { name: "Murillo", pos: "CB", ovr: 82, club: "Nottingham Forest" },
+      { name: "Evan Ndicka", pos: "CB", ovr: 82, club: "Roma" },
+
+      // Bekler (RB / LB)
+      { name: "Achraf Hakimi", pos: "RB", ovr: 86, club: "PSG" },
+      { name: "Trent Alexander-Arnold", pos: "RB", ovr: 87, club: "Liverpool" },
+      { name: "Dani Carvajal", pos: "RB", ovr: 86, club: "Real Madrid" },
+      { name: "Jules Koundé", pos: "RB", ovr: 86, club: "Barselona" },
+      { name: "Jeremie Frimpong", pos: "RB", ovr: 85, club: "Leverkusen" },
+      { name: "Ben White", pos: "RB", ovr: 84, club: "Arsenal" },
+      { name: "Pedro Porro", pos: "RB", ovr: 84, club: "Tottenham" },
+      { name: "Denzel Dumfries", pos: "RB", ovr: 83, club: "İnter" },
+      { name: "Diogo Dalot", pos: "RB", ovr: 83, club: "Manchester United" },
+      { name: "Bright Osayi-Samuel", pos: "RB", ovr: 79, club: "Fenerbahçe" },
+      { name: "Alejandro Grimaldo", pos: "LB", ovr: 86, club: "Leverkusen" },
+      { name: "Federico Dimarco", pos: "LB", ovr: 85, club: "İnter" },
+      { name: "Nuno Mendes", pos: "LB", ovr: 85, club: "PSG" },
+      { name: "Alphonso Davies", pos: "LB", ovr: 85, club: "Bayern Münih" },
+      { name: "Joško Gvardiol", pos: "LB", ovr: 85, club: "Manchester City" },
+      { name: "Andrew Robertson", pos: "LB", ovr: 85, club: "Liverpool" },
+      { name: "Alejandro Balde", pos: "LB", ovr: 83, club: "Barselona" },
+      { name: "Marc Cucurella", pos: "LB", ovr: 83, club: "Chelsea" },
+      { name: "Ferdi Kadıoğlu", pos: "LB", ovr: 82, club: "Brighton" },
+      { name: "Ismail Jakobs", pos: "LB", ovr: 78, club: "Galatasaray" },
+      { name: "Jayden Oosterwolde", pos: "LB", ovr: 79, club: "Fenerbahçe" },
+
+      // Orta Sahalar (CDM / CM / CAM)
+      { name: "Rodri", pos: "CDM", ovr: 91, club: "Manchester City" },
+      { name: "Declan Rice", pos: "CDM", ovr: 87, club: "Arsenal" },
+      { name: "Aurélien Tchouaméni", pos: "CDM", ovr: 86, club: "Real Madrid" },
+      { name: "Hakan Çalhanoğlu", pos: "CDM", ovr: 86, club: "İnter" },
+      { name: "Joshua Kimmich", pos: "CDM", ovr: 87, club: "Bayern Münih" },
+      { name: "Granit Xhaka", pos: "CDM", ovr: 86, club: "Leverkusen" },
+      { name: "Moisés Caicedo", pos: "CDM", ovr: 84, club: "Chelsea" },
+      { name: "Lucas Torreira", pos: "CDM", ovr: 83, club: "Galatasaray" },
+      { name: "Sofyan Amrabat", pos: "CDM", ovr: 81, club: "Fenerbahçe" },
+      { name: "Morten Hjulmand", pos: "CDM", ovr: 83, club: "Sporting Lizbon" },
+      { name: "Jude Bellingham", pos: "CAM", ovr: 90, club: "Real Madrid" },
+      { name: "Federico Valverde", pos: "CM", ovr: 89, club: "Real Madrid" },
+      { name: "Kevin De Bruyne", pos: "CAM", ovr: 89, club: "Manchester City" },
+      { name: "Martin Ødegaard", pos: "CAM", ovr: 89, club: "Arsenal" },
+      { name: "Florian Wirtz", pos: "CAM", ovr: 89, club: "Leverkusen" },
+      { name: "Jamal Musiala", pos: "CAM", ovr: 88, club: "Bayern Münih" },
+      { name: "Pedri", pos: "CM", ovr: 88, club: "Barselona" },
+      { name: "Nicolò Barella", pos: "CM", ovr: 87, club: "İnter" },
+      { name: "Vitinha", pos: "CM", ovr: 86, club: "PSG" },
+      { name: "Cole Palmer", pos: "CAM", ovr: 87, club: "Chelsea" },
+      { name: "Bruno Fernandes", pos: "CAM", ovr: 87, club: "Manchester United" },
+      { name: "Bernardo Silva", pos: "CM", ovr: 88, club: "Manchester City" },
+      { name: "Alexis Mac Allister", pos: "CM", ovr: 86, club: "Liverpool" },
+      { name: "Dominik Szoboszlai", pos: "CAM", ovr: 84, club: "Liverpool" },
+      { name: "Gavi", pos: "CM", ovr: 84, club: "Barselona" },
+      { name: "Dani Olmo", pos: "CAM", ovr: 85, club: "Barselona" },
+      { name: "Arda Güler", pos: "CAM", ovr: 82, club: "Real Madrid" },
+      { name: "Gabriel Sara", pos: "CM", ovr: 81, club: "Galatasaray" },
+      { name: "Fred", pos: "CM", ovr: 81, club: "Fenerbahçe" },
+      { name: "Sebastian Szymański", pos: "CAM", ovr: 80, club: "Fenerbahçe" },
+      { name: "Orkun Kökçü", pos: "CM", ovr: 83, club: "Benfica" },
+      { name: "Paulo Dybala", pos: "CAM", ovr: 86, club: "Roma" },
+      { name: "Lorenzo Pellegrini", pos: "CAM", ovr: 83, club: "Roma" },
+      { name: "Rayan Cherki", pos: "CAM", ovr: 82, club: "Lyon" },
+      { name: "Morgan Gibbs-White", pos: "CAM", ovr: 82, club: "Nottingham Forest" },
+
+      // Kanatlar (RW / LW)
+      { name: "Lamine Yamal", pos: "RW", ovr: 89, club: "Barselona" },
+      { name: "Mohamed Salah", pos: "RW", ovr: 89, club: "Liverpool" },
+      { name: "Bukayo Saka", pos: "RW", ovr: 88, club: "Arsenal" },
+      { name: "Rodrygo", pos: "RW", ovr: 86, club: "Real Madrid" },
+      { name: "Ousmane Dembélé", pos: "RW", ovr: 86, club: "PSG" },
+      { name: "Michael Olise", pos: "RW", ovr: 85, club: "Bayern Münih" },
+      { name: "Phil Foden", pos: "RW", ovr: 87, club: "Manchester City" },
+      { name: "Leroy Sané", pos: "RW", ovr: 84, club: "Bayern Münih" },
+      { name: "Takefusa Kubo", pos: "RW", ovr: 83, club: "Real Sociedad" },
+      { name: "Iñaki Williams", pos: "RW", ovr: 83, club: "Athletic Bilbao" },
+      { name: "Barış Alper Yılmaz", pos: "RW", ovr: 81, club: "Galatasaray" },
+      { name: "Yunus Akgün", pos: "RW", ovr: 79, club: "Galatasaray" },
+      { name: "İrfan Can Kahveci", pos: "RW", ovr: 80, club: "Fenerbahçe" },
+      { name: "Vinícius Júnior", pos: "LW", ovr: 90, club: "Real Madrid" },
+      { name: "Raphinha", pos: "LW", ovr: 87, club: "Barselona" },
+      { name: "Khvicha Kvaratskhelia", pos: "LW", ovr: 87, club: "PSG" },
+      { name: "Nico Williams", pos: "LW", ovr: 86, club: "Athletic Bilbao" },
+      { name: "Luis Díaz", pos: "LW", ovr: 85, club: "Liverpool" },
+      { name: "Heung-Min Son", pos: "LW", ovr: 86, club: "Tottenham" },
+      { name: "Bradley Barcola", pos: "LW", ovr: 84, club: "PSG" },
+      { name: "Gabriel Martinelli", pos: "LW", ovr: 84, club: "Arsenal" },
+      { name: "Kenan Yıldız", pos: "LW", ovr: 82, club: "Juventus" },
+      { name: "Kerem Aktürkoğlu", pos: "LW", ovr: 82, club: "Benfica" },
+      { name: "Allan Saint-Maximin", pos: "LW", ovr: 81, club: "Fenerbahçe" },
+      { name: "Dušan Tadić", pos: "LW", ovr: 82, club: "Fenerbahçe" },
+
+      // Santrforlar (ST)
+      { name: "Kylian Mbappé", pos: "ST", ovr: 91, club: "Real Madrid" },
+      { name: "Erling Haaland", pos: "ST", ovr: 91, club: "Manchester City" },
+      { name: "Harry Kane", pos: "ST", ovr: 90, club: "Bayern Münih" },
+      { name: "Lautaro Martínez", pos: "ST", ovr: 89, club: "İnter" },
+      { name: "Robert Lewandowski", pos: "ST", ovr: 88, club: "Barselona" },
+      { name: "Antoine Griezmann", pos: "ST", ovr: 88, club: "Atletico Madrid" },
+      { name: "Julián Álvarez", pos: "ST", ovr: 86, club: "Atletico Madrid" },
+      { name: "Viktor Gyökeres", pos: "ST", ovr: 87, club: "Sporting Lizbon" },
+      { name: "Victor Osimhen", pos: "ST", ovr: 87, club: "Galatasaray" },
+      { name: "Mauro Icardi", pos: "ST", ovr: 83, club: "Galatasaray" },
+      { name: "Edin Džeko", pos: "ST", ovr: 82, club: "Fenerbahçe" },
+      { name: "Youssef En-Nesyri", pos: "ST", ovr: 82, club: "Fenerbahçe" },
+      { name: "Alexander Isak", pos: "ST", ovr: 86, club: "Newcastle United" },
+      { name: "Ollie Watkins", pos: "ST", ovr: 85, club: "Aston Villa" },
+      { name: "Dušan Vlahović", pos: "ST", ovr: 84, club: "Juventus" },
+      { name: "Marcus Thuram", pos: "ST", ovr: 85, club: "İnter" },
+      { name: "Victor Boniface", pos: "ST", ovr: 84, club: "Leverkusen" },
+      { name: "Serhou Guirassy", pos: "ST", ovr: 85, club: "Borussia Dortmund" },
+      { name: "Kai Havertz", pos: "ST", ovr: 84, club: "Arsenal" },
+      { name: "Darwin Núñez", pos: "ST", ovr: 83, club: "Liverpool" },
+      { name: "Dominic Solanke", pos: "ST", ovr: 82, club: "Tottenham" },
+      { name: "Artem Dovbyk", pos: "ST", ovr: 84, club: "Roma" },
+      { name: "Jonathan David", pos: "ST", ovr: 83, club: "Lille" },
+      { name: "Samu Omorodion", pos: "ST", ovr: 81, club: "Porto" },
+      { name: "Alexandre Lacazette", pos: "ST", ovr: 82, club: "Lyon" },
+      { name: "Chris Wood", pos: "ST", ovr: 80, club: "Nottingham Forest" },
+      { name: "Deniz Undav", pos: "ST", ovr: 82, club: "Stuttgart" },
+      { name: "Vangelis Pavlidis", pos: "ST", ovr: 81, club: "Benfica" }
+    ];
+
+    const FORMATIONS = {
+      "3-4-2-1": {
+        rows: [
+          [{ key: "ST", label: "ST", accept: ["ST"] }],
+          [{ key: "LAM", label: "LW / CAM", accept: ["LW", "CAM"] }, { key: "RAM", label: "RW / CAM", accept: ["RW", "CAM"] }],
+          [
+            { key: "LM", label: "LM / LB", accept: ["LB", "LW", "CM"] },
+            { key: "LCM", label: "CDM / CM", accept: ["CDM", "CM"] },
+            { key: "RCM", label: "CM / CDM", accept: ["CM", "CDM"] },
+            { key: "RM", label: "RM / RB", accept: ["RB", "RW", "CM"] }
+          ],
+          [
+            { key: "LCB", label: "LCB", accept: ["CB", "LB"] },
+            { key: "CB", label: "CB", accept: ["CB"] },
+            { key: "RCB", label: "RCB", accept: ["CB", "RB"] }
+          ],
+          [{ key: "GK", label: "GK", accept: ["GK"] }]
+        ]
+      },
+      "3-5-2": {
+        rows: [
+          [{ key: "LS", label: "ST (Sol)", accept: ["ST", "LW"] }, { key: "RS", label: "ST (Sağ)", accept: ["ST", "RW"] }],
+          [{ key: "CAM", label: "CAM", accept: ["CAM", "CM"] }],
+          [
+            { key: "LM", label: "LM / LB", accept: ["LB", "LW"] },
+            { key: "LDM", label: "CDM / CM", accept: ["CDM", "CM"] },
+            { key: "RDM", label: "CM / CDM", accept: ["CM", "CDM"] },
+            { key: "RM", label: "RM / RB", accept: ["RB", "RW"] }
+          ],
+          [
+            { key: "LCB", label: "LCB", accept: ["CB", "LB"] },
+            { key: "CB", label: "CB", accept: ["CB"] },
+            { key: "RCB", label: "RCB", accept: ["CB", "RB"] }
+          ],
+          [{ key: "GK", label: "GK", accept: ["GK"] }]
+        ]
+      },
+      "4-3-3": {
+        rows: [
+          [
+            { key: "LW", label: "LW", accept: ["LW", "ST"] },
+            { key: "ST", label: "ST", accept: ["ST"] },
+            { key: "RW", label: "RW", accept: ["RW", "ST"] }
+          ],
+          [
+            { key: "LCM", label: "CM", accept: ["CM", "CAM"] },
+            { key: "CDM", label: "CDM", accept: ["CDM", "CM"] },
+            { key: "RCM", label: "CM / CAM", accept: ["CM", "CAM"] }
+          ],
+          [
+            { key: "LB", label: "LB", accept: ["LB"] },
+            { key: "LCB", label: "LCB", accept: ["CB"] },
+            { key: "RCB", label: "RCB", accept: ["CB"] },
+            { key: "RB", label: "RB", accept: ["RB"] }
+          ],
+          [{ key: "GK", label: "GK", accept: ["GK"] }]
+        ]
+      }
+    };
+
+    // ==================== DURUM DEĞİŞKENLERİ ====================
     let wheelStage = "TEAM";
     let mode = "ALL";
     let removedUCL = new Set();
@@ -207,9 +564,38 @@
     let currentAngle = 0;
     let isSpinning = false;
 
+    let currentFormation = "3-4-2-1";
+    let squadA = {};
+    let squadB = {};
+    let activeTargetTeam = "A";
+    let activeTargetSlot = "ST";
+
     const canvas = document.getElementById("wheelCanvas");
     const ctx = canvas.getContext("2d");
 
+    // ==================== SEKME GEÇİŞİ ====================
+    function switchMainView(view) {
+      const wSec = document.getElementById("wheelSection");
+      const sSec = document.getElementById("squadSection");
+      const wBtn = document.getElementById("navWheelBtn");
+      const sBtn = document.getElementById("navSquadBtn");
+
+      if (view === "wheel") {
+        wSec.classList.remove("hidden");
+        sSec.classList.add("hidden");
+        wBtn.className = "px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition";
+        sBtn.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
+      } else {
+        sSec.classList.remove("hidden");
+        wSec.classList.add("hidden");
+        sBtn.className = "px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition";
+        wBtn.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
+        renderSquads();
+        renderPlayerPool();
+      }
+    }
+
+    // ==================== ÇİFT ÇARK MANTIĞI ====================
     function getActiveItems() {
       if (wheelStage === "POSITION" && currentPickedTeam) {
         return POSITIONS_11
@@ -292,7 +678,7 @@
         ctx.fillStyle = "#94a3b8";
         ctx.font = "bold 15px Plus Jakarta Sans";
         ctx.textAlign = "center";
-        ctx.fillText(wheelStage === "POSITION" ? "Tüm 11 mevki çekildi!" : "Havuzda takım kalmadı!", cx, cy);
+        ctx.fillText("Havuz boş!", cx, cy);
         return;
       }
 
@@ -396,6 +782,7 @@
           manager,
           team: picked.name,
           position: "Mevki bekleniyor...",
+          rawPos: "",
           comp: picked.comp,
           tag: picked.tag
         });
@@ -419,6 +806,7 @@
         const rec = history.find(h => h.id === currentHistoryId);
         if (rec) {
           rec.position = picked.rawPos;
+          rec.rawPos = picked.rawPos;
           renderHistory();
         }
 
@@ -484,6 +872,42 @@
       renderPlayers();
     }
 
+    function sendHistoryPickToSquad(historyId, teamLetter) {
+      const item = history.find(h => h.id === historyId);
+      if (!item) return;
+
+      const posMatch = item.position.match(/\(([^)]+)\)/);
+      const code = posMatch ? posMatch[1] : "ST";
+      const posNorm = (code === "RCB" || code === "LCB") ? "CB" : code;
+
+      // Kulüp + mevki eşleşen en iyi FC 26 oyuncusunu bul
+      let candidate = FC26_PLAYERS
+        .filter(p => p.club.toLowerCase() === item.team.toLowerCase() && p.pos === posNorm)
+        .sort((a, b) => b.ovr - a.ovr)[0];
+
+      if (!candidate) {
+        candidate = FC26_PLAYERS
+          .filter(p => p.club.toLowerCase() === item.team.toLowerCase())
+          .sort((a, b) => b.ovr - a.ovr)[0];
+      }
+
+      if (!candidate) {
+        candidate = { name: `${item.team} (${code})`, pos: posNorm, ovr: 82, club: item.team };
+      }
+
+      const form = FORMATIONS[currentFormation];
+      const allSlots = form.rows.flat();
+      const targetSquad = teamLetter === "A" ? squadA : squadB;
+
+      let chosenSlot = allSlots.find(s => s.key === code && !targetSquad[s.key])
+        || allSlots.find(s => s.accept.includes(posNorm) && !targetSquad[s.key])
+        || allSlots.find(s => !targetSquad[s.key])
+        || allSlots[0];
+
+      targetSquad[chosenSlot.key] = { ...candidate };
+      switchMainView("squad");
+    }
+
     function renderHistory() {
       const list = document.getElementById("historyList");
       if (history.length === 0) {
@@ -497,9 +921,15 @@
             <div class="text-sm font-extrabold text-white">${h.team}</div>
             <div class="text-xs font-semibold text-amber-300 mt-0.5">⚽ ${h.position}</div>
           </div>
-          <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${
-            h.tag === "UCL" ? "bg-sky-500/20 text-sky-300" : "bg-orange-500/20 text-orange-300"
-          }">${h.tag}</span>
+          <div class="flex flex-col items-end gap-1.5">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+              h.tag === "UCL" ? "bg-sky-500/20 text-sky-300" : "bg-orange-500/20 text-orange-300"
+            }">${h.tag}</span>
+            <div class="flex gap-1">
+              <button onclick="sendHistoryPickToSquad(${h.id}, 'A')" class="px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[10px] font-extrabold">+ Takım A</button>
+              <button onclick="sendHistoryPickToSquad(${h.id}, 'B')" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 text-[10px] font-extrabold">+ Takım B</button>
+            </div>
+          </div>
         </div>
       `).join("");
     }
@@ -527,10 +957,185 @@
       drawWheel();
     }
 
+    // ==================== KADRO KURUCU MANTIĞI ====================
+    function changeFormation() {
+      currentFormation = document.getElementById("formationSelect").value;
+      squadA = {};
+      squadB = {};
+      populateSlotSelector();
+      renderSquads();
+    }
+
+    function populateSlotSelector() {
+      const sel = document.getElementById("targetSlotSelect");
+      const slots = FORMATIONS[currentFormation].rows.flat();
+      sel.innerHTML = slots.map(s => `<option value="${s.key}">Mevki: ${s.label}</option>`).join("");
+      if (slots.length > 0) activeTargetSlot = slots[0].key;
+    }
+
+    function selectSlotFromPitch(teamLetter, slotKey) {
+      activeTargetTeam = teamLetter;
+      activeTargetSlot = slotKey;
+      document.getElementById("targetTeamSelect").value = teamLetter;
+      document.getElementById("targetSlotSelect").value = slotKey;
+      const teamLabel = teamLetter === "A" ? "Takım A" : "Takım B";
+      document.getElementById("activeSlotHint").textContent = `Seçili Hedef: ${teamLabel} → ${slotKey} mevkisi. Aşağıdan bir oyuncuya tıklayarak yerleştir!`;
+      renderSquads();
+    }
+
+    function assignPlayerToActiveSlot(playerObj) {
+      activeTargetTeam = document.getElementById("targetTeamSelect").value;
+      activeTargetSlot = document.getElementById("targetSlotSelect").value;
+
+      const targetSquad = activeTargetTeam === "A" ? squadA : squadB;
+      targetSquad[activeTargetSlot] = { ...playerObj };
+
+      // Otomatik bir sonraki boş mevkiye geç
+      const allSlots = FORMATIONS[currentFormation].rows.flat();
+      const nextEmpty = allSlots.find(s => !targetSquad[s.key]);
+      if (nextEmpty) {
+        activeTargetSlot = nextEmpty.key;
+        document.getElementById("targetSlotSelect").value = nextEmpty.key;
+      }
+
+      renderSquads();
+    }
+
+    function assignCustomPlayer() {
+      const nameInput = document.getElementById("customPlayerName");
+      const ovrInput = document.getElementById("customPlayerOvr");
+      const name = nameInput.value.trim();
+      const ovr = Math.min(99, Math.max(50, Number(ovrInput.value) || 82));
+      if (!name) return;
+
+      const slotKey = document.getElementById("targetSlotSelect").value;
+      assignPlayerToActiveSlot({ name, pos: slotKey, ovr, club: "Özel" });
+      nameInput.value = "";
+    }
+
+    function autoFillSquad(teamLetter) {
+      const targetSquad = teamLetter === "A" ? squadA : squadB;
+      const otherSquad = teamLetter === "A" ? squadB : squadA;
+      const usedNames = new Set([
+        ...Object.values(targetSquad).map(p => p.name),
+        ...Object.values(otherSquad).map(p => p.name)
+      ]);
+
+      const rows = FORMATIONS[currentFormation].rows;
+      for (const row of rows) {
+        for (const slot of row) {
+          if (targetSquad[slot.key]) continue;
+          const pool = FC26_PLAYERS.filter(p => slot.accept.includes(p.pos) && !usedNames.has(p.name));
+          if (pool.length > 0) {
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            targetSquad[slot.key] = { ...pick };
+            usedNames.add(pick.name);
+          }
+        }
+      }
+      renderSquads();
+    }
+
+    function clearSquad(teamLetter) {
+      if (teamLetter === "A") squadA = {};
+      else squadB = {};
+      renderSquads();
+    }
+
+    function calcAvgRating(squadObj) {
+      const list = Object.values(squadObj);
+      if (list.length === 0) return "--";
+      const sum = list.reduce((acc, p) => acc + (Number(p.ovr) || 80), 0);
+      return Math.round(sum / list.length);
+    }
+
+    function renderSinglePitch(containerId, teamLetter, squadObj, ratingId) {
+      const box = document.getElementById(containerId);
+      const rows = FORMATIONS[currentFormation].rows;
+      document.getElementById(ratingId).textContent = `ORT: ${calcAvgRating(squadObj)} (${Object.keys(squadObj).length}/11)`;
+
+      box.innerHTML = rows.map(row => `
+        <div class="grid gap-2" style="grid-template-columns: repeat(${row.length}, minmax(0, 1fr));">
+          ${row.map(slot => {
+            const p = squadObj[slot.key];
+            const isFocused = activeTargetTeam === teamLetter && activeTargetSlot === slot.key;
+            return `
+              <button onclick="selectSlotFromPitch('${teamLetter}', '${slot.key}')"
+                class="rounded-2xl p-2 text-center border transition flex flex-col items-center justify-center min-h-[72px] ${
+                  isFocused
+                    ? "bg-slate-950/95 border-emerald-400 ring-2 ring-emerald-400/50"
+                    : p
+                      ? "bg-slate-950/85 border-white/20 hover:border-emerald-300"
+                      : "bg-slate-950/50 border-dashed border-white/25 hover:border-white/50"
+                }">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider ${p ? "text-emerald-300" : "text-slate-300"}">${slot.label}</span>
+                ${
+                  p
+                    ? `<div class="text-xs font-extrabold text-white truncate w-full mt-0.5">${p.name}</div>
+                       <div class="text-[10px] text-amber-300 font-bold">${p.ovr} • ${p.club}</div>`
+                    : `<div class="text-[11px] text-slate-400 mt-1">+ Oyuncu Seç</div>`
+                }
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderSquads() {
+      renderSinglePitch("pitchA", "A", squadA, "teamARating");
+      renderSinglePitch("pitchB", "B", squadB, "teamBRating");
+    }
+
+    function renderPlayerPool() {
+      const grid = document.getElementById("fcPlayerGrid");
+      const query = document.getElementById("fcSearchInput").value.trim().toLowerCase();
+      const posFilter = document.getElementById("fcPosFilter").value;
+
+      const defSet = new Set(["CB", "RB", "LB"]);
+      const midSet = new Set(["CDM", "CM", "CAM"]);
+      const attSet = new Set(["ST", "RW", "LW"]);
+
+      const filtered = FC26_PLAYERS.filter(p => {
+        if (posFilter === "GK" && p.pos !== "GK") return false;
+        if (posFilter === "DEF" && !defSet.has(p.pos)) return false;
+        if (posFilter === "MID" && !midSet.has(p.pos)) return false;
+        if (posFilter === "ATT" && !attSet.has(p.pos)) return false;
+
+        if (
+          query &&
+          !p.name.toLowerCase().includes(query) &&
+          !p.club.toLowerCase().includes(query) &&
+          !p.pos.toLowerCase().includes(query)
+        ) {
+          return false;
+        }
+        return true;
+      }).sort((a, b) => b.ovr - a.ovr);
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <button onclick='assignPlayerToActiveSlot(${JSON.stringify(p)})'
+          class="bg-slate-950/90 hover:bg-slate-800 border border-white/10 hover:border-emerald-400/50 rounded-2xl p-3 text-left flex items-center justify-between gap-2 transition">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-white truncate">${p.name}</div>
+            <div class="text-[11px] text-slate-400 truncate">${p.club}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-bold text-slate-200">${p.pos}</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 sport-font text-xs font-bold">${p.ovr}</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    // ==================== BAŞLAT ====================
     setMode("ALL");
     updateStageUI();
     renderPlayers();
     renderHistory();
+    populateSlotSelector();
+    renderSquads();
+    renderPlayerPool();
   </script>
 </body>
 </html>
