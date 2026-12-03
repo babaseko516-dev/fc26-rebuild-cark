@@ -33,11 +33,10 @@
         </div>
         <div>
           <h1 class="sport-font text-lg md:text-2xl font-bold uppercase tracking-wide text-white">FC 26 Rebuild Arena</h1>
-          <p class="text-[11px] text-slate-400">Takım & Mevki Çarkı + 2 Takımlı Otomatik Kadro Kurucu</p>
+          <p class="text-[11px] text-slate-400">Takım & Mevki Çarkı + İlk 11, Yedek & Rezerv Kadro Kurucu</p>
         </div>
       </div>
 
-      <!-- ANA SAYFA GEÇİŞ SEKMELERİ -->
       <div class="flex items-center gap-2 bg-slate-900 p-1 rounded-2xl border border-white/10">
         <button id="navWheelBtn" onclick="switchMainView('wheel')"
           class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition">
@@ -60,7 +59,6 @@
   <!-- ==================== BÖLÜM 1: ÇİFT ÇARK ==================== -->
   <main id="wheelSection" class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- SOL PANEL: ÇARK -->
     <section class="lg:col-span-7 bg-slate-900/75 border border-white/10 rounded-3xl p-5 flex flex-col items-center shadow-2xl space-y-4">
 
       <div class="w-full grid grid-cols-2 gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-white/10 text-xs font-extrabold">
@@ -143,7 +141,6 @@
       </div>
     </section>
 
-    <!-- SAĞ PANEL: OYUNCULAR & EŞLEŞMELER -->
     <section class="lg:col-span-5 space-y-5">
 
       <div class="bg-slate-900/75 border border-white/10 rounded-3xl p-5 space-y-3 shadow-xl">
@@ -174,11 +171,10 @@
   <!-- ==================== BÖLÜM 2: 2 TAKIMLI FC 26 KADRO KURUCU ==================== -->
   <section id="squadSection" class="hidden max-w-7xl mx-auto px-4 py-6 space-y-6">
 
-    <!-- ÜST KONTROL ÇUBUĞU -->
     <div class="bg-slate-900/80 border border-white/10 rounded-3xl p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
       <div>
-        <h2 class="sport-font text-xl md:text-2xl font-bold uppercase text-white">🏟️ FC 26 Otomatik & Tek Tek Kadro Kurucu</h2>
-        <p class="text-xs text-slate-400">İki ayrı takım kur; ister oyuncuları listeden seçerek tek tek yerleştir, ister otomatik tamamla.</p>
+        <h2 class="sport-font text-xl md:text-2xl font-bold uppercase text-white">🏟️ FC 26 Kadro, Yedek & Rezerv Kurucu</h2>
+        <p class="text-xs text-slate-400">İlk 11, Yedekler (SUB) ve Rezerv (RES) bölümlerini tek tek seçerek veya otomatik doldurarak yönet.</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -192,7 +188,6 @@
       </div>
     </div>
 
-    <!-- İKİ TAKIM SAHASI YAN YANA -->
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
       <!-- TAKIM A -->
@@ -214,7 +209,25 @@
           </div>
         </div>
 
-        <div id="pitchA" class="pitch-bg rounded-3xl border-2 border-emerald-300/25 p-3 md:p-4 min-h-[470px] flex flex-col justify-between gap-2"></div>
+        <div id="pitchA" class="pitch-bg rounded-3xl border-2 border-emerald-300/25 p-3 md:p-4 min-h-[450px] flex flex-col justify-between gap-2"></div>
+
+        <!-- TAKIM A YEDEKLER -->
+        <div class="bg-slate-950/85 border border-white/10 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="sport-font text-xs font-bold uppercase tracking-wider text-sky-300">🪑 Yedekler (SUB)</span>
+            <span class="text-[10px] text-slate-400">Maç içi hamleler</span>
+          </div>
+          <div id="benchA" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- TAKIM A REZERV -->
+        <div class="bg-slate-950/85 border border-amber-400/20 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="sport-font text-xs font-bold uppercase tracking-wider text-amber-300">📦 Rezerv (RES)</span>
+            <span class="text-[10px] text-slate-400">Genç / rotasyon havuzu</span>
+          </div>
+          <div id="reserveA" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
       </div>
 
       <!-- TAKIM B -->
@@ -236,7 +249,25 @@
           </div>
         </div>
 
-        <div id="pitchB" class="pitch-bg rounded-3xl border-2 border-emerald-300/25 p-3 md:p-4 min-h-[470px] flex flex-col justify-between gap-2"></div>
+        <div id="pitchB" class="pitch-bg rounded-3xl border-2 border-emerald-300/25 p-3 md:p-4 min-h-[450px] flex flex-col justify-between gap-2"></div>
+
+        <!-- TAKIM B YEDEKLER -->
+        <div class="bg-slate-950/85 border border-white/10 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="sport-font text-xs font-bold uppercase tracking-wider text-sky-300">🪑 Yedekler (SUB)</span>
+            <span class="text-[10px] text-slate-400">Maç içi hamleler</span>
+          </div>
+          <div id="benchB" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- TAKIM B REZERV -->
+        <div class="bg-slate-950/85 border border-amber-400/20 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="sport-font text-xs font-bold uppercase tracking-wider text-amber-300">📦 Rezerv (RES)</span>
+            <span class="text-[10px] text-slate-400">Genç / rotasyon havuzu</span>
+          </div>
+          <div id="reserveB" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
       </div>
 
     </div>
@@ -246,19 +277,18 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 class="sport-font text-lg font-bold uppercase text-white">🔍 FC 26 Oyuncu Havuzu & Tek Tek Yerleştirme</h3>
-          <p id="activeSlotHint" class="text-xs text-emerald-300">Sahadan bir pozisyon kutusuna tıkla veya aşağıdan hedef takım & mevki seçerek oyuncuyu yerleştir.</p>
+          <p id="activeSlotHint" class="text-xs text-emerald-300">Sahadan, Yedeklerden veya Rezervden bir kutuya tıkla ya da aşağıdan hedef seçerek oyuncuyu yerleştir.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <select id="targetTeamSelect" class="bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+          <select id="targetTeamSelect" onchange="syncTargetFromSelects()" class="bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
             <option value="A">Hedef: Takım A</option>
             <option value="B">Hedef: Takım B</option>
           </select>
-          <select id="targetSlotSelect" class="bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-emerald-300"></select>
+          <select id="targetSlotSelect" onchange="syncTargetFromSelects()" class="bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-emerald-300"></select>
         </div>
       </div>
 
-      <!-- ARAMA + ÖZEL OYUNCU EKLEME -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
         <input id="fcSearchInput" type="text" oninput="renderPlayerPool()"
           placeholder="Oyuncu, kulüp veya mevki ara... (ör. Mbappé, Yamal, Osimhen, Icardi, Galatasaray, ST, CB)"
@@ -284,14 +314,12 @@
         </div>
       </div>
 
-      <!-- OYUNCU KARTLARI LİSTESİ -->
       <div id="fcPlayerGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
     </div>
 
   </section>
 
   <script>
-    // ==================== ÇARK VERİLERİ ====================
     const UCL_TEAMS = [
       "Arsenal", "Bayern Münih", "Liverpool", "Tottenham", "Barselona",
       "Chelsea", "Sporting Lizbon", "Manchester City", "Real Madrid", "İnter",
@@ -320,9 +348,21 @@
       "Ofansif Orta Saha (CAM)", "Sağ Kanat (RW)", "Sol Kanat (LW)", "Santrfor (ST)"
     ];
 
-    // ==================== FC 26 GENİŞ OYUNCU HAVUZU ====================
+    const BENCH_SLOTS = [
+      { key: "SUB1", label: "Yedek 1", accept: ["GK"] },
+      { key: "SUB2", label: "Yedek 2", accept: ["CB", "RB", "LB"] },
+      { key: "SUB3", label: "Yedek 3", accept: ["CDM", "CM", "CAM"] },
+      { key: "SUB4", label: "Yedek 4", accept: ["ST", "LW", "RW"] }
+    ];
+
+    const RESERVE_SLOTS = [
+      { key: "RES1", label: "Rezerv 1", accept: ["CB", "RB", "LB"] },
+      { key: "RES2", label: "Rezerv 2", accept: ["CM", "CDM", "CAM"] },
+      { key: "RES3", label: "Rezerv 3", accept: ["LW", "RW", "CAM"] },
+      { key: "RES4", label: "Rezerv 4", accept: ["ST", "CAM", "LW"] }
+    ];
+
     const FC26_PLAYERS = [
-      // Kaleciler (GK)
       { name: "Gianluigi Donnarumma", pos: "GK", ovr: 89, club: "PSG" },
       { name: "Thibaut Courtois", pos: "GK", ovr: 89, club: "Real Madrid" },
       { name: "Alisson Becker", pos: "GK", ovr: 89, club: "Liverpool" },
@@ -342,7 +382,6 @@
       { name: "Lucas Chevalier", pos: "GK", ovr: 83, club: "Lille" },
       { name: "Mile Svilar", pos: "GK", ovr: 82, club: "Roma" },
 
-      // Stoperler (CB)
       { name: "Virgil van Dijk", pos: "CB", ovr: 89, club: "Liverpool" },
       { name: "William Saliba", pos: "CB", ovr: 88, club: "Arsenal" },
       { name: "Rúben Dias", pos: "CB", ovr: 88, club: "Manchester City" },
@@ -369,7 +408,6 @@
       { name: "Murillo", pos: "CB", ovr: 82, club: "Nottingham Forest" },
       { name: "Evan Ndicka", pos: "CB", ovr: 82, club: "Roma" },
 
-      // Bekler (RB / LB)
       { name: "Achraf Hakimi", pos: "RB", ovr: 86, club: "PSG" },
       { name: "Trent Alexander-Arnold", pos: "RB", ovr: 87, club: "Liverpool" },
       { name: "Dani Carvajal", pos: "RB", ovr: 86, club: "Real Madrid" },
@@ -392,7 +430,6 @@
       { name: "Ismail Jakobs", pos: "LB", ovr: 78, club: "Galatasaray" },
       { name: "Jayden Oosterwolde", pos: "LB", ovr: 79, club: "Fenerbahçe" },
 
-      // Orta Sahalar (CDM / CM / CAM)
       { name: "Rodri", pos: "CDM", ovr: 91, club: "Manchester City" },
       { name: "Declan Rice", pos: "CDM", ovr: 87, club: "Arsenal" },
       { name: "Aurélien Tchouaméni", pos: "CDM", ovr: 86, club: "Real Madrid" },
@@ -429,7 +466,6 @@
       { name: "Rayan Cherki", pos: "CAM", ovr: 82, club: "Lyon" },
       { name: "Morgan Gibbs-White", pos: "CAM", ovr: 82, club: "Nottingham Forest" },
 
-      // Kanatlar (RW / LW)
       { name: "Lamine Yamal", pos: "RW", ovr: 89, club: "Barselona" },
       { name: "Mohamed Salah", pos: "RW", ovr: 89, club: "Liverpool" },
       { name: "Bukayo Saka", pos: "RW", ovr: 88, club: "Arsenal" },
@@ -456,7 +492,6 @@
       { name: "Allan Saint-Maximin", pos: "LW", ovr: 81, club: "Fenerbahçe" },
       { name: "Dušan Tadić", pos: "LW", ovr: 82, club: "Fenerbahçe" },
 
-      // Santrforlar (ST)
       { name: "Kylian Mbappé", pos: "ST", ovr: 91, club: "Real Madrid" },
       { name: "Erling Haaland", pos: "ST", ovr: 91, club: "Manchester City" },
       { name: "Harry Kane", pos: "ST", ovr: 90, club: "Bayern Münih" },
@@ -547,7 +582,6 @@
       }
     };
 
-    // ==================== DURUM DEĞİŞKENLERİ ====================
     let wheelStage = "TEAM";
     let mode = "ALL";
     let removedUCL = new Set();
@@ -573,7 +607,6 @@
     const canvas = document.getElementById("wheelCanvas");
     const ctx = canvas.getContext("2d");
 
-    // ==================== SEKME GEÇİŞİ ====================
     function switchMainView(view) {
       const wSec = document.getElementById("wheelSection");
       const sSec = document.getElementById("squadSection");
@@ -595,7 +628,6 @@
       }
     }
 
-    // ==================== ÇİFT ÇARK MANTIĞI ====================
     function getActiveItems() {
       if (wheelStage === "POSITION" && currentPickedTeam) {
         return POSITIONS_11
@@ -880,7 +912,6 @@
       const code = posMatch ? posMatch[1] : "ST";
       const posNorm = (code === "RCB" || code === "LCB") ? "CB" : code;
 
-      // Kulüp + mevki eşleşen en iyi FC 26 oyuncusunu bul
       let candidate = FC26_PLAYERS
         .filter(p => p.club.toLowerCase() === item.team.toLowerCase() && p.pos === posNorm)
         .sort((a, b) => b.ovr - a.ovr)[0];
@@ -957,7 +988,7 @@
       drawWheel();
     }
 
-    // ==================== KADRO KURUCU MANTIĞI ====================
+    // ==================== KADRO, YEDEK & REZERV MANTIĞI ====================
     function changeFormation() {
       currentFormation = document.getElementById("formationSelect").value;
       squadA = {};
@@ -968,18 +999,34 @@
 
     function populateSlotSelector() {
       const sel = document.getElementById("targetSlotSelect");
-      const slots = FORMATIONS[currentFormation].rows.flat();
-      sel.innerHTML = slots.map(s => `<option value="${s.key}">Mevki: ${s.label}</option>`).join("");
-      if (slots.length > 0) activeTargetSlot = slots[0].key;
+      const starterSlots = FORMATIONS[currentFormation].rows.flat();
+      const allOptions = [
+        ...starterSlots.map(s => ({ key: s.key, text: `İlk 11: ${s.label}` })),
+        ...BENCH_SLOTS.map(s => ({ key: s.key, text: `Yedek: ${s.label}` })),
+        ...RESERVE_SLOTS.map(s => ({ key: s.key, text: `Rezerv: ${s.label}` }))
+      ];
+      sel.innerHTML = allOptions.map(o => `<option value="${o.key}">${o.text}</option>`).join("");
+      if (allOptions.length > 0) {
+        activeTargetSlot = allOptions[0].key;
+        sel.value = activeTargetSlot;
+      }
     }
 
-    function selectSlotFromPitch(teamLetter, slotKey) {
+    function syncTargetFromSelects() {
+      activeTargetTeam = document.getElementById("targetTeamSelect").value;
+      activeTargetSlot = document.getElementById("targetSlotSelect").value;
+      const teamLabel = activeTargetTeam === "A" ? "Takım A" : "Takım B";
+      document.getElementById("activeSlotHint").textContent = `Seçili Hedef: ${teamLabel} → ${activeTargetSlot}. Aşağıdan bir oyuncuya tıklayarak yerleştir!`;
+      renderSquads();
+    }
+
+    function selectSlotFromPitch(teamLetter, slotKey, slotLabel) {
       activeTargetTeam = teamLetter;
       activeTargetSlot = slotKey;
       document.getElementById("targetTeamSelect").value = teamLetter;
       document.getElementById("targetSlotSelect").value = slotKey;
       const teamLabel = teamLetter === "A" ? "Takım A" : "Takım B";
-      document.getElementById("activeSlotHint").textContent = `Seçili Hedef: ${teamLabel} → ${slotKey} mevkisi. Aşağıdan bir oyuncuya tıklayarak yerleştir!`;
+      document.getElementById("activeSlotHint").textContent = `Seçili Hedef: ${teamLabel} → ${slotLabel} (${slotKey}). Aşağıdan bir oyuncuya tıklayarak yerleştir!`;
       renderSquads();
     }
 
@@ -990,12 +1037,15 @@
       const targetSquad = activeTargetTeam === "A" ? squadA : squadB;
       targetSquad[activeTargetSlot] = { ...playerObj };
 
-      // Otomatik bir sonraki boş mevkiye geç
-      const allSlots = FORMATIONS[currentFormation].rows.flat();
-      const nextEmpty = allSlots.find(s => !targetSquad[s.key]);
-      if (nextEmpty) {
-        activeTargetSlot = nextEmpty.key;
-        document.getElementById("targetSlotSelect").value = nextEmpty.key;
+      const orderedKeys = [
+        ...FORMATIONS[currentFormation].rows.flat().map(s => s.key),
+        ...BENCH_SLOTS.map(s => s.key),
+        ...RESERVE_SLOTS.map(s => s.key)
+      ];
+      const nextEmptyKey = orderedKeys.find(k => !targetSquad[k]);
+      if (nextEmptyKey) {
+        activeTargetSlot = nextEmptyKey;
+        document.getElementById("targetSlotSelect").value = nextEmptyKey;
       }
 
       renderSquads();
@@ -1021,16 +1071,19 @@
         ...Object.values(otherSquad).map(p => p.name)
       ]);
 
-      const rows = FORMATIONS[currentFormation].rows;
-      for (const row of rows) {
-        for (const slot of row) {
-          if (targetSquad[slot.key]) continue;
-          const pool = FC26_PLAYERS.filter(p => slot.accept.includes(p.pos) && !usedNames.has(p.name));
-          if (pool.length > 0) {
-            const pick = pool[Math.floor(Math.random() * pool.length)];
-            targetSquad[slot.key] = { ...pick };
-            usedNames.add(pick.name);
-          }
+      const allSlots = [
+        ...FORMATIONS[currentFormation].rows.flat(),
+        ...BENCH_SLOTS,
+        ...RESERVE_SLOTS
+      ];
+
+      for (const slot of allSlots) {
+        if (targetSquad[slot.key]) continue;
+        const pool = FC26_PLAYERS.filter(p => slot.accept.includes(p.pos) && !usedNames.has(p.name));
+        if (pool.length > 0) {
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          targetSquad[slot.key] = { ...pick };
+          usedNames.add(pick.name);
         }
       }
       renderSquads();
@@ -1043,16 +1096,44 @@
     }
 
     function calcAvgRating(squadObj) {
-      const list = Object.values(squadObj);
+      const starterKeys = FORMATIONS[currentFormation].rows.flat().map(s => s.key);
+      const list = starterKeys.map(k => squadObj[k]).filter(Boolean);
       if (list.length === 0) return "--";
       const sum = list.reduce((acc, p) => acc + (Number(p.ovr) || 80), 0);
       return Math.round(sum / list.length);
     }
 
+    function renderBenchOrReserve(containerId, slotsArr, teamLetter, squadObj, accentClass) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = slotsArr.map(slot => {
+        const p = squadObj[slot.key];
+        const isFocused = activeTargetTeam === teamLetter && activeTargetSlot === slot.key;
+        return `
+          <button onclick="selectSlotFromPitch('${teamLetter}', '${slot.key}', '${slot.label}')"
+            class="rounded-xl p-2 text-left border transition flex flex-col justify-between min-h-[62px] ${
+              isFocused
+                ? "bg-slate-900 border-emerald-400 ring-2 ring-emerald-400/40"
+                : p
+                  ? "bg-slate-900/95 border-white/15 hover:border-emerald-300/60"
+                  : "bg-slate-900/50 border-dashed border-white/15 hover:border-white/35"
+            }">
+            <span class="text-[10px] font-extrabold uppercase ${accentClass}">${slot.label}</span>
+            ${
+              p
+                ? `<div class="text-xs font-bold text-white truncate mt-0.5">${p.name}</div>
+                   <div class="text-[10px] text-amber-300 font-bold">${p.ovr} • ${p.club}</div>`
+                : `<div class="text-[10px] text-slate-400 mt-0.5">+ Oyuncu Seç</div>`
+            }
+          </button>
+        `;
+      }).join("");
+    }
+
     function renderSinglePitch(containerId, teamLetter, squadObj, ratingId) {
       const box = document.getElementById(containerId);
       const rows = FORMATIONS[currentFormation].rows;
-      document.getElementById(ratingId).textContent = `ORT: ${calcAvgRating(squadObj)} (${Object.keys(squadObj).length}/11)`;
+      const starterCount = rows.flat().filter(s => squadObj[s.key]).length;
+      document.getElementById(ratingId).textContent = `11 ORT: ${calcAvgRating(squadObj)} (${starterCount}/11)`;
 
       box.innerHTML = rows.map(row => `
         <div class="grid gap-2" style="grid-template-columns: repeat(${row.length}, minmax(0, 1fr));">
@@ -1060,8 +1141,8 @@
             const p = squadObj[slot.key];
             const isFocused = activeTargetTeam === teamLetter && activeTargetSlot === slot.key;
             return `
-              <button onclick="selectSlotFromPitch('${teamLetter}', '${slot.key}')"
-                class="rounded-2xl p-2 text-center border transition flex flex-col items-center justify-center min-h-[72px] ${
+              <button onclick="selectSlotFromPitch('${teamLetter}', '${slot.key}', '${slot.label}')"
+                class="rounded-2xl p-2 text-center border transition flex flex-col items-center justify-center min-h-[70px] ${
                   isFocused
                     ? "bg-slate-950/95 border-emerald-400 ring-2 ring-emerald-400/50"
                     : p
@@ -1085,6 +1166,10 @@
     function renderSquads() {
       renderSinglePitch("pitchA", "A", squadA, "teamARating");
       renderSinglePitch("pitchB", "B", squadB, "teamBRating");
+      renderBenchOrReserve("benchA", BENCH_SLOTS, "A", squadA, "text-sky-300");
+      renderBenchOrReserve("reserveA", RESERVE_SLOTS, "A", squadA, "text-amber-300");
+      renderBenchOrReserve("benchB", BENCH_SLOTS, "B", squadB, "text-sky-300");
+      renderBenchOrReserve("reserveB", RESERVE_SLOTS, "B", squadB, "text-amber-300");
     }
 
     function renderPlayerPool() {
@@ -1113,7 +1198,7 @@
         return true;
       }).sort((a, b) => b.ovr - a.ovr);
 
-      grid.innerHTML = filtered.map((p, idx) => `
+      grid.innerHTML = filtered.map(p => `
         <button onclick='assignPlayerToActiveSlot(${JSON.stringify(p)})'
           class="bg-slate-950/90 hover:bg-slate-800 border border-white/10 hover:border-emerald-400/50 rounded-2xl p-3 text-left flex items-center justify-between gap-2 transition">
           <div class="min-w-0">
@@ -1128,7 +1213,6 @@
       `).join("");
     }
 
-    // ==================== BAŞLAT ====================
     setMode("ALL");
     updateStageUI();
     renderPlayers();
