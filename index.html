@@ -33,7 +33,7 @@
         </div>
         <div>
           <h1 class="sport-font text-lg md:text-2xl font-bold uppercase tracking-wide text-white">FC 26 Rebuild Arena</h1>
-          <p class="text-[11px] text-slate-400">Takım & Mevki Çarkı + İlk 11, Yedek & Rezerv Kadro Kurucu</p>
+          <p class="text-[11px] text-slate-400">Takım & Mevki Çarkı + İlk 11, Yedek & SoFIFA Potansiyelli Rezerv</p>
         </div>
       </div>
 
@@ -173,12 +173,17 @@
 
     <div class="bg-slate-900/80 border border-white/10 rounded-3xl p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
       <div>
-        <h2 class="sport-font text-xl md:text-2xl font-bold uppercase text-white">🏟️ FC 26 Kadro, Yedek & Rezerv Kurucu</h2>
-        <p class="text-xs text-slate-400">İlk 11, Yedekler (SUB) ve Rezerv (RES) bölümlerini tek tek seçerek veya otomatik doldurarak yönet.</p>
+        <h2 class="sport-font text-xl md:text-2xl font-bold uppercase text-white">🏟️ FC 26 Kadro, Yedek & SoFIFA Rezerv Kurucu</h2>
+        <p class="text-xs text-slate-400">Rezerv (RES) bölümü SoFIFA <code class="text-amber-300">POT 65+</code> potansiyel sıralamasından beslenir.</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <label class="text-xs font-bold text-slate-300">Diziliş:</label>
+        <a href="https://sofifa.com/players?type=all&tm%5B0%5D=65&col=pt&sort=desc&hl=tr-TR" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-amber-300 transition">
+          🌐 SoFIFA Potansiyel Listesini Aç (65+ POT)
+        </a>
+
+        <label class="text-xs font-bold text-slate-300 ml-1">Diziliş:</label>
         <select id="formationSelect" onchange="changeFormation()"
           class="bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-emerald-300 focus:outline-none">
           <option value="3-4-2-1">3-4-2-1 (3 Stoperli)</option>
@@ -199,7 +204,7 @@
               class="bg-slate-950 border border-white/10 rounded-xl px-3 py-1.5 text-sm font-extrabold text-white w-40 focus:border-sky-400 focus:outline-none" />
           </div>
           <div class="flex items-center gap-1.5">
-            <span id="teamARating" class="px-3 py-1 rounded-xl bg-slate-950 border border-sky-400/30 sport-font text-xs font-bold text-sky-300">ORT: --</span>
+            <span id="teamARating" class="px-3 py-1 rounded-xl bg-slate-950 border border-sky-400/30 sport-font text-xs font-bold text-sky-300">11 ORT: --</span>
             <button onclick="autoFillSquad('A')" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">
               ⚡ Otomatik Doldur
             </button>
@@ -211,7 +216,6 @@
 
         <div id="pitchA" class="pitch-bg rounded-3xl border-2 border-emerald-300/25 p-3 md:p-4 min-h-[450px] flex flex-col justify-between gap-2"></div>
 
-        <!-- TAKIM A YEDEKLER -->
         <div class="bg-slate-950/85 border border-white/10 rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="sport-font text-xs font-bold uppercase tracking-wider text-sky-300">🪑 Yedekler (SUB)</span>
@@ -220,11 +224,12 @@
           <div id="benchA" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
 
-        <!-- TAKIM A REZERV -->
-        <div class="bg-slate-950/85 border border-amber-400/20 rounded-2xl p-3.5 space-y-2">
+        <div class="bg-slate-950/85 border border-amber-400/25 rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="sport-font text-xs font-bold uppercase tracking-wider text-amber-300">📦 Rezerv (RES)</span>
-            <span class="text-[10px] text-slate-400">Genç / rotasyon havuzu</span>
+            <span class="sport-font text-xs font-bold uppercase tracking-wider text-amber-300">📦 Rezerv (SoFIFA POT 65+)</span>
+            <button onclick="fillReserveFromSofifa('A')" class="text-[10px] font-extrabold text-amber-300 hover:text-amber-200 underline">
+              SoFIFA Potansiyelle Doldur
+            </button>
           </div>
           <div id="reserveA" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
@@ -239,7 +244,7 @@
               class="bg-slate-950 border border-white/10 rounded-xl px-3 py-1.5 text-sm font-extrabold text-white w-40 focus:border-amber-400 focus:outline-none" />
           </div>
           <div class="flex items-center gap-1.5">
-            <span id="teamBRating" class="px-3 py-1 rounded-xl bg-slate-950 border border-amber-400/30 sport-font text-xs font-bold text-amber-300">ORT: --</span>
+            <span id="teamBRating" class="px-3 py-1 rounded-xl bg-slate-950 border border-amber-400/30 sport-font text-xs font-bold text-amber-300">11 ORT: --</span>
             <button onclick="autoFillSquad('B')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
               ⚡ Otomatik Doldur
             </button>
@@ -251,7 +256,6 @@
 
         <div id="pitchB" class="pitch-bg rounded-3xl border-2 border-emerald-300/25 p-3 md:p-4 min-h-[450px] flex flex-col justify-between gap-2"></div>
 
-        <!-- TAKIM B YEDEKLER -->
         <div class="bg-slate-950/85 border border-white/10 rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="sport-font text-xs font-bold uppercase tracking-wider text-sky-300">🪑 Yedekler (SUB)</span>
@@ -260,11 +264,12 @@
           <div id="benchB" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
 
-        <!-- TAKIM B REZERV -->
-        <div class="bg-slate-950/85 border border-amber-400/20 rounded-2xl p-3.5 space-y-2">
+        <div class="bg-slate-950/85 border border-amber-400/25 rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="sport-font text-xs font-bold uppercase tracking-wider text-amber-300">📦 Rezerv (RES)</span>
-            <span class="text-[10px] text-slate-400">Genç / rotasyon havuzu</span>
+            <span class="sport-font text-xs font-bold uppercase tracking-wider text-amber-300">📦 Rezerv (SoFIFA POT 65+)</span>
+            <button onclick="fillReserveFromSofifa('B')" class="text-[10px] font-extrabold text-amber-300 hover:text-amber-200 underline">
+              SoFIFA Potansiyelle Doldur
+            </button>
           </div>
           <div id="reserveB" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
@@ -272,11 +277,11 @@
 
     </div>
 
-    <!-- OYUNCU SEÇME VE TEKER TEKER YERLEŞTİRME PANELİ -->
+    <!-- OYUNCU SEÇME VE SOFİFA AKTARTIM PANELİ -->
     <div class="bg-slate-900/85 border border-white/10 rounded-3xl p-5 space-y-4 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 class="sport-font text-lg font-bold uppercase text-white">🔍 FC 26 Oyuncu Havuzu & Tek Tek Yerleştirme</h3>
+          <h3 class="sport-font text-lg font-bold uppercase text-white">🔍 Oyuncu Havuzu & SoFIFA Rezerv Aktarımı</h3>
           <p id="activeSlotHint" class="text-xs text-emerald-300">Sahadan, Yedeklerden veya Rezervden bir kutuya tıkla ya da aşağıdan hedef seçerek oyuncuyu yerleştir.</p>
         </div>
 
@@ -289,9 +294,19 @@
         </div>
       </div>
 
+      <!-- SOFİFA SATIRINDAN HIZLI EKLEME -->
+      <div class="bg-slate-950/85 border border-amber-400/25 rounded-2xl p-3 flex flex-col md:flex-row gap-2">
+        <input id="sofifaLineInput" type="text"
+          placeholder="SoFIFA'dan kopyaladığın oyuncu satırını yapıştır (ör: Lamine Yamal 89 94 RW FC Barcelona)..."
+          class="flex-1 bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+        <button onclick="importFromSofifaLine()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold whitespace-nowrap transition">
+          ⚡ SoFIFA Satırından Ekle
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
         <input id="fcSearchInput" type="text" oninput="renderPlayerPool()"
-          placeholder="Oyuncu, kulüp veya mevki ara... (ör. Mbappé, Yamal, Osimhen, Icardi, Galatasaray, ST, CB)"
+          placeholder="Oyuncu, kulüp veya mevki ara... (ör. Yamal, Mbappé, Güler, Yıldız, Galatasaray, ST, CB)"
           class="md:col-span-6 bg-slate-950 border border-white/10 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none" />
 
         <select id="fcPosFilter" onchange="renderPlayerPool()"
@@ -355,171 +370,173 @@
       { key: "SUB4", label: "Yedek 4", accept: ["ST", "LW", "RW"] }
     ];
 
+    // SoFIFA tm[0]=65 & col=pt&sort=desc mantığıyla yüksek POT (potansiyel) odaklı rezerv slotları
     const RESERVE_SLOTS = [
-      { key: "RES1", label: "Rezerv 1", accept: ["CB", "RB", "LB"] },
-      { key: "RES2", label: "Rezerv 2", accept: ["CM", "CDM", "CAM"] },
-      { key: "RES3", label: "Rezerv 3", accept: ["LW", "RW", "CAM"] },
-      { key: "RES4", label: "Rezerv 4", accept: ["ST", "CAM", "LW"] }
+      { key: "RES1", label: "Rezerv 1 (POT)", accept: ["CB", "RB", "LB"] },
+      { key: "RES2", label: "Rezerv 2 (POT)", accept: ["CM", "CDM", "CAM"] },
+      { key: "RES3", label: "Rezerv 3 (POT)", accept: ["LW", "RW", "CAM"] },
+      { key: "RES4", label: "Rezerv 4 (POT)", accept: ["ST", "CAM", "LW"] }
     ];
 
+    // Her oyuncuda OVR ve SoFIFA potansiyel (pot) değeri bulunur
     const FC26_PLAYERS = [
-      { name: "Gianluigi Donnarumma", pos: "GK", ovr: 89, club: "PSG" },
-      { name: "Thibaut Courtois", pos: "GK", ovr: 89, club: "Real Madrid" },
-      { name: "Alisson Becker", pos: "GK", ovr: 89, club: "Liverpool" },
-      { name: "Ederson", pos: "GK", ovr: 88, club: "Manchester City" },
-      { name: "Jan Oblak", pos: "GK", ovr: 88, club: "Atletico Madrid" },
-      { name: "Marc-André ter Stegen", pos: "GK", ovr: 88, club: "Barselona" },
-      { name: "Manuel Neuer", pos: "GK", ovr: 86, club: "Bayern Münih" },
-      { name: "Emiliano Martínez", pos: "GK", ovr: 87, club: "Aston Villa" },
-      { name: "Gregor Kobel", pos: "GK", ovr: 88, club: "Borussia Dortmund" },
-      { name: "Yann Sommer", pos: "GK", ovr: 87, club: "İnter" },
-      { name: "David Raya", pos: "GK", ovr: 85, club: "Arsenal" },
-      { name: "Diogo Costa", pos: "GK", ovr: 85, club: "Porto" },
-      { name: "Guglielmo Vicario", pos: "GK", ovr: 84, club: "Tottenham" },
-      { name: "Unai Simón", pos: "GK", ovr: 86, club: "Athletic Bilbao" },
-      { name: "Fernando Muslera", pos: "GK", ovr: 81, club: "Galatasaray" },
-      { name: "Dominik Livaković", pos: "GK", ovr: 81, club: "Fenerbahçe" },
-      { name: "Lucas Chevalier", pos: "GK", ovr: 83, club: "Lille" },
-      { name: "Mile Svilar", pos: "GK", ovr: 82, club: "Roma" },
+      { name: "Gianluigi Donnarumma", pos: "GK", ovr: 89, pot: 91, club: "PSG" },
+      { name: "Thibaut Courtois", pos: "GK", ovr: 89, pot: 89, club: "Real Madrid" },
+      { name: "Alisson Becker", pos: "GK", ovr: 89, pot: 89, club: "Liverpool" },
+      { name: "Ederson", pos: "GK", ovr: 88, pot: 88, club: "Manchester City" },
+      { name: "Jan Oblak", pos: "GK", ovr: 88, pot: 88, club: "Atletico Madrid" },
+      { name: "Marc-André ter Stegen", pos: "GK", ovr: 88, pot: 88, club: "Barselona" },
+      { name: "Manuel Neuer", pos: "GK", ovr: 86, pot: 86, club: "Bayern Münih" },
+      { name: "Emiliano Martínez", pos: "GK", ovr: 87, pot: 87, club: "Aston Villa" },
+      { name: "Gregor Kobel", pos: "GK", ovr: 88, pot: 89, club: "Borussia Dortmund" },
+      { name: "Yann Sommer", pos: "GK", ovr: 87, pot: 87, club: "İnter" },
+      { name: "David Raya", pos: "GK", ovr: 85, pot: 87, club: "Arsenal" },
+      { name: "Diogo Costa", pos: "GK", ovr: 85, pot: 89, club: "Porto" },
+      { name: "Guglielmo Vicario", pos: "GK", ovr: 84, pot: 86, club: "Tottenham" },
+      { name: "Unai Simón", pos: "GK", ovr: 86, pot: 87, club: "Athletic Bilbao" },
+      { name: "Fernando Muslera", pos: "GK", ovr: 81, pot: 81, club: "Galatasaray" },
+      { name: "Dominik Livaković", pos: "GK", ovr: 81, pot: 82, club: "Fenerbahçe" },
+      { name: "Lucas Chevalier", pos: "GK", ovr: 83, pot: 88, club: "Lille" },
+      { name: "Mile Svilar", pos: "GK", ovr: 82, pot: 87, club: "Roma" },
 
-      { name: "Virgil van Dijk", pos: "CB", ovr: 89, club: "Liverpool" },
-      { name: "William Saliba", pos: "CB", ovr: 88, club: "Arsenal" },
-      { name: "Rúben Dias", pos: "CB", ovr: 88, club: "Manchester City" },
-      { name: "Antonio Rüdiger", pos: "CB", ovr: 88, club: "Real Madrid" },
-      { name: "Alessandro Bastoni", pos: "CB", ovr: 87, club: "İnter" },
-      { name: "Gabriel Magalhães", pos: "CB", ovr: 87, club: "Arsenal" },
-      { name: "Marquinhos", pos: "CB", ovr: 87, club: "PSG" },
-      { name: "Ronald Araújo", pos: "CB", ovr: 86, club: "Barselona" },
-      { name: "Éder Militão", pos: "CB", ovr: 86, club: "Real Madrid" },
-      { name: "Jonathan Tah", pos: "CB", ovr: 86, club: "Leverkusen" },
-      { name: "Nico Schlotterbeck", pos: "CB", ovr: 85, club: "Borussia Dortmund" },
-      { name: "Cristian Romero", pos: "CB", ovr: 85, club: "Tottenham" },
-      { name: "Micky van de Ven", pos: "CB", ovr: 84, club: "Tottenham" },
-      { name: "Gleison Bremer", pos: "CB", ovr: 86, club: "Juventus" },
-      { name: "Pau Cubarsí", pos: "CB", ovr: 83, club: "Barselona" },
-      { name: "Dayot Upamecano", pos: "CB", ovr: 84, club: "Bayern Münih" },
-      { name: "Kim Min-jae", pos: "CB", ovr: 85, club: "Bayern Münih" },
-      { name: "Davinson Sánchez", pos: "CB", ovr: 82, club: "Galatasaray" },
-      { name: "Abdülkerim Bardakcı", pos: "CB", ovr: 80, club: "Galatasaray" },
-      { name: "Çağlar Söyüncü", pos: "CB", ovr: 80, club: "Fenerbahçe" },
-      { name: "Milan Škriniar", pos: "CB", ovr: 83, club: "Fenerbahçe" },
-      { name: "Gonçalo Inácio", pos: "CB", ovr: 83, club: "Sporting Lizbon" },
-      { name: "Ousmane Diomande", pos: "CB", ovr: 82, club: "Sporting Lizbon" },
-      { name: "Murillo", pos: "CB", ovr: 82, club: "Nottingham Forest" },
-      { name: "Evan Ndicka", pos: "CB", ovr: 82, club: "Roma" },
+      { name: "Virgil van Dijk", pos: "CB", ovr: 89, pot: 89, club: "Liverpool" },
+      { name: "William Saliba", pos: "CB", ovr: 88, pot: 91, club: "Arsenal" },
+      { name: "Rúben Dias", pos: "CB", ovr: 88, pot: 89, club: "Manchester City" },
+      { name: "Antonio Rüdiger", pos: "CB", ovr: 88, pot: 88, club: "Real Madrid" },
+      { name: "Alessandro Bastoni", pos: "CB", ovr: 87, pot: 90, club: "İnter" },
+      { name: "Gabriel Magalhães", pos: "CB", ovr: 87, pot: 89, club: "Arsenal" },
+      { name: "Marquinhos", pos: "CB", ovr: 87, pot: 87, club: "PSG" },
+      { name: "Ronald Araújo", pos: "CB", ovr: 86, pot: 89, club: "Barselona" },
+      { name: "Éder Militão", pos: "CB", ovr: 86, pot: 88, club: "Real Madrid" },
+      { name: "Jonathan Tah", pos: "CB", ovr: 86, pot: 87, club: "Leverkusen" },
+      { name: "Nico Schlotterbeck", pos: "CB", ovr: 85, pot: 88, club: "Borussia Dortmund" },
+      { name: "Cristian Romero", pos: "CB", ovr: 85, pot: 87, club: "Tottenham" },
+      { name: "Micky van de Ven", pos: "CB", ovr: 84, pot: 89, club: "Tottenham" },
+      { name: "Gleison Bremer", pos: "CB", ovr: 86, pot: 87, club: "Juventus" },
+      { name: "Pau Cubarsí", pos: "CB", ovr: 83, pot: 91, club: "Barselona" },
+      { name: "Dayot Upamecano", pos: "CB", ovr: 84, pot: 86, club: "Bayern Münih" },
+      { name: "Kim Min-jae", pos: "CB", ovr: 85, pot: 86, club: "Bayern Münih" },
+      { name: "Davinson Sánchez", pos: "CB", ovr: 82, pot: 83, club: "Galatasaray" },
+      { name: "Abdülkerim Bardakcı", pos: "CB", ovr: 80, pot: 80, club: "Galatasaray" },
+      { name: "Çağlar Söyüncü", pos: "CB", ovr: 80, pot: 81, club: "Fenerbahçe" },
+      { name: "Milan Škriniar", pos: "CB", ovr: 83, pot: 84, club: "Fenerbahçe" },
+      { name: "Gonçalo Inácio", pos: "CB", ovr: 83, pot: 88, club: "Sporting Lizbon" },
+      { name: "Ousmane Diomande", pos: "CB", ovr: 82, pot: 88, club: "Sporting Lizbon" },
+      { name: "Murillo", pos: "CB", ovr: 82, pot: 88, club: "Nottingham Forest" },
+      { name: "Evan Ndicka", pos: "CB", ovr: 82, pot: 85, club: "Roma" },
 
-      { name: "Achraf Hakimi", pos: "RB", ovr: 86, club: "PSG" },
-      { name: "Trent Alexander-Arnold", pos: "RB", ovr: 87, club: "Liverpool" },
-      { name: "Dani Carvajal", pos: "RB", ovr: 86, club: "Real Madrid" },
-      { name: "Jules Koundé", pos: "RB", ovr: 86, club: "Barselona" },
-      { name: "Jeremie Frimpong", pos: "RB", ovr: 85, club: "Leverkusen" },
-      { name: "Ben White", pos: "RB", ovr: 84, club: "Arsenal" },
-      { name: "Pedro Porro", pos: "RB", ovr: 84, club: "Tottenham" },
-      { name: "Denzel Dumfries", pos: "RB", ovr: 83, club: "İnter" },
-      { name: "Diogo Dalot", pos: "RB", ovr: 83, club: "Manchester United" },
-      { name: "Bright Osayi-Samuel", pos: "RB", ovr: 79, club: "Fenerbahçe" },
-      { name: "Alejandro Grimaldo", pos: "LB", ovr: 86, club: "Leverkusen" },
-      { name: "Federico Dimarco", pos: "LB", ovr: 85, club: "İnter" },
-      { name: "Nuno Mendes", pos: "LB", ovr: 85, club: "PSG" },
-      { name: "Alphonso Davies", pos: "LB", ovr: 85, club: "Bayern Münih" },
-      { name: "Joško Gvardiol", pos: "LB", ovr: 85, club: "Manchester City" },
-      { name: "Andrew Robertson", pos: "LB", ovr: 85, club: "Liverpool" },
-      { name: "Alejandro Balde", pos: "LB", ovr: 83, club: "Barselona" },
-      { name: "Marc Cucurella", pos: "LB", ovr: 83, club: "Chelsea" },
-      { name: "Ferdi Kadıoğlu", pos: "LB", ovr: 82, club: "Brighton" },
-      { name: "Ismail Jakobs", pos: "LB", ovr: 78, club: "Galatasaray" },
-      { name: "Jayden Oosterwolde", pos: "LB", ovr: 79, club: "Fenerbahçe" },
+      { name: "Achraf Hakimi", pos: "RB", ovr: 86, pot: 88, club: "PSG" },
+      { name: "Trent Alexander-Arnold", pos: "RB", ovr: 87, pot: 89, club: "Liverpool" },
+      { name: "Dani Carvajal", pos: "RB", ovr: 86, pot: 86, club: "Real Madrid" },
+      { name: "Jules Koundé", pos: "RB", ovr: 86, pot: 88, club: "Barselona" },
+      { name: "Jeremie Frimpong", pos: "RB", ovr: 85, pot: 88, club: "Leverkusen" },
+      { name: "Ben White", pos: "RB", ovr: 84, pot: 86, club: "Arsenal" },
+      { name: "Pedro Porro", pos: "RB", ovr: 84, pot: 86, club: "Tottenham" },
+      { name: "Denzel Dumfries", pos: "RB", ovr: 83, pot: 83, club: "İnter" },
+      { name: "Diogo Dalot", pos: "RB", ovr: 83, pot: 85, club: "Manchester United" },
+      { name: "Bright Osayi-Samuel", pos: "RB", ovr: 79, pot: 80, club: "Fenerbahçe" },
+      { name: "Alejandro Grimaldo", pos: "LB", ovr: 86, pot: 86, club: "Leverkusen" },
+      { name: "Federico Dimarco", pos: "LB", ovr: 85, pot: 86, club: "İnter" },
+      { name: "Nuno Mendes", pos: "LB", ovr: 85, pot: 89, club: "PSG" },
+      { name: "Alphonso Davies", pos: "LB", ovr: 85, pot: 88, club: "Bayern Münih" },
+      { name: "Joško Gvardiol", pos: "LB", ovr: 85, pot: 90, club: "Manchester City" },
+      { name: "Andrew Robertson", pos: "LB", ovr: 85, pot: 85, club: "Liverpool" },
+      { name: "Alejandro Balde", pos: "LB", ovr: 83, pot: 88, club: "Barselona" },
+      { name: "Marc Cucurella", pos: "LB", ovr: 83, pot: 84, club: "Chelsea" },
+      { name: "Ferdi Kadıoğlu", pos: "LB", ovr: 82, pot: 85, club: "Brighton" },
+      { name: "Ismail Jakobs", pos: "LB", ovr: 78, pot: 81, club: "Galatasaray" },
+      { name: "Jayden Oosterwolde", pos: "LB", ovr: 79, pot: 84, club: "Fenerbahçe" },
 
-      { name: "Rodri", pos: "CDM", ovr: 91, club: "Manchester City" },
-      { name: "Declan Rice", pos: "CDM", ovr: 87, club: "Arsenal" },
-      { name: "Aurélien Tchouaméni", pos: "CDM", ovr: 86, club: "Real Madrid" },
-      { name: "Hakan Çalhanoğlu", pos: "CDM", ovr: 86, club: "İnter" },
-      { name: "Joshua Kimmich", pos: "CDM", ovr: 87, club: "Bayern Münih" },
-      { name: "Granit Xhaka", pos: "CDM", ovr: 86, club: "Leverkusen" },
-      { name: "Moisés Caicedo", pos: "CDM", ovr: 84, club: "Chelsea" },
-      { name: "Lucas Torreira", pos: "CDM", ovr: 83, club: "Galatasaray" },
-      { name: "Sofyan Amrabat", pos: "CDM", ovr: 81, club: "Fenerbahçe" },
-      { name: "Morten Hjulmand", pos: "CDM", ovr: 83, club: "Sporting Lizbon" },
-      { name: "Jude Bellingham", pos: "CAM", ovr: 90, club: "Real Madrid" },
-      { name: "Federico Valverde", pos: "CM", ovr: 89, club: "Real Madrid" },
-      { name: "Kevin De Bruyne", pos: "CAM", ovr: 89, club: "Manchester City" },
-      { name: "Martin Ødegaard", pos: "CAM", ovr: 89, club: "Arsenal" },
-      { name: "Florian Wirtz", pos: "CAM", ovr: 89, club: "Leverkusen" },
-      { name: "Jamal Musiala", pos: "CAM", ovr: 88, club: "Bayern Münih" },
-      { name: "Pedri", pos: "CM", ovr: 88, club: "Barselona" },
-      { name: "Nicolò Barella", pos: "CM", ovr: 87, club: "İnter" },
-      { name: "Vitinha", pos: "CM", ovr: 86, club: "PSG" },
-      { name: "Cole Palmer", pos: "CAM", ovr: 87, club: "Chelsea" },
-      { name: "Bruno Fernandes", pos: "CAM", ovr: 87, club: "Manchester United" },
-      { name: "Bernardo Silva", pos: "CM", ovr: 88, club: "Manchester City" },
-      { name: "Alexis Mac Allister", pos: "CM", ovr: 86, club: "Liverpool" },
-      { name: "Dominik Szoboszlai", pos: "CAM", ovr: 84, club: "Liverpool" },
-      { name: "Gavi", pos: "CM", ovr: 84, club: "Barselona" },
-      { name: "Dani Olmo", pos: "CAM", ovr: 85, club: "Barselona" },
-      { name: "Arda Güler", pos: "CAM", ovr: 82, club: "Real Madrid" },
-      { name: "Gabriel Sara", pos: "CM", ovr: 81, club: "Galatasaray" },
-      { name: "Fred", pos: "CM", ovr: 81, club: "Fenerbahçe" },
-      { name: "Sebastian Szymański", pos: "CAM", ovr: 80, club: "Fenerbahçe" },
-      { name: "Orkun Kökçü", pos: "CM", ovr: 83, club: "Benfica" },
-      { name: "Paulo Dybala", pos: "CAM", ovr: 86, club: "Roma" },
-      { name: "Lorenzo Pellegrini", pos: "CAM", ovr: 83, club: "Roma" },
-      { name: "Rayan Cherki", pos: "CAM", ovr: 82, club: "Lyon" },
-      { name: "Morgan Gibbs-White", pos: "CAM", ovr: 82, club: "Nottingham Forest" },
+      { name: "Rodri", pos: "CDM", ovr: 91, pot: 91, club: "Manchester City" },
+      { name: "Declan Rice", pos: "CDM", ovr: 87, pot: 90, club: "Arsenal" },
+      { name: "Aurélien Tchouaméni", pos: "CDM", ovr: 86, pot: 90, club: "Real Madrid" },
+      { name: "Hakan Çalhanoğlu", pos: "CDM", ovr: 86, pot: 86, club: "İnter" },
+      { name: "Joshua Kimmich", pos: "CDM", ovr: 87, pot: 87, club: "Bayern Münih" },
+      { name: "Granit Xhaka", pos: "CDM", ovr: 86, pot: 86, club: "Leverkusen" },
+      { name: "Moisés Caicedo", pos: "CDM", ovr: 84, pot: 88, club: "Chelsea" },
+      { name: "Lucas Torreira", pos: "CDM", ovr: 83, pot: 83, club: "Galatasaray" },
+      { name: "Sofyan Amrabat", pos: "CDM", ovr: 81, pot: 81, club: "Fenerbahçe" },
+      { name: "Morten Hjulmand", pos: "CDM", ovr: 83, pot: 86, club: "Sporting Lizbon" },
+      { name: "Jude Bellingham", pos: "CAM", ovr: 90, pot: 94, club: "Real Madrid" },
+      { name: "Federico Valverde", pos: "CM", ovr: 89, pot: 91, club: "Real Madrid" },
+      { name: "Kevin De Bruyne", pos: "CAM", ovr: 89, pot: 89, club: "Manchester City" },
+      { name: "Martin Ødegaard", pos: "CAM", ovr: 89, pot: 91, club: "Arsenal" },
+      { name: "Florian Wirtz", pos: "CAM", ovr: 89, pot: 93, club: "Leverkusen" },
+      { name: "Jamal Musiala", pos: "CAM", ovr: 88, pot: 93, club: "Bayern Münih" },
+      { name: "Pedri", pos: "CM", ovr: 88, pot: 92, club: "Barselona" },
+      { name: "Nicolò Barella", pos: "CM", ovr: 87, pot: 88, club: "İnter" },
+      { name: "Vitinha", pos: "CM", ovr: 86, pot: 89, club: "PSG" },
+      { name: "Cole Palmer", pos: "CAM", ovr: 87, pot: 91, club: "Chelsea" },
+      { name: "Bruno Fernandes", pos: "CAM", ovr: 87, pot: 87, club: "Manchester United" },
+      { name: "Bernardo Silva", pos: "CM", ovr: 88, pot: 88, club: "Manchester City" },
+      { name: "Alexis Mac Allister", pos: "CM", ovr: 86, pot: 88, club: "Liverpool" },
+      { name: "Dominik Szoboszlai", pos: "CAM", ovr: 84, pot: 88, club: "Liverpool" },
+      { name: "Gavi", pos: "CM", ovr: 84, pot: 90, club: "Barselona" },
+      { name: "Dani Olmo", pos: "CAM", ovr: 85, pot: 87, club: "Barselona" },
+      { name: "Arda Güler", pos: "CAM", ovr: 82, pot: 91, club: "Real Madrid" },
+      { name: "Gabriel Sara", pos: "CM", ovr: 81, pot: 84, club: "Galatasaray" },
+      { name: "Fred", pos: "CM", ovr: 81, pot: 81, club: "Fenerbahçe" },
+      { name: "Sebastian Szymański", pos: "CAM", ovr: 80, pot: 83, club: "Fenerbahçe" },
+      { name: "Orkun Kökçü", pos: "CM", ovr: 83, pot: 86, club: "Benfica" },
+      { name: "Paulo Dybala", pos: "CAM", ovr: 86, pot: 86, club: "Roma" },
+      { name: "Lorenzo Pellegrini", pos: "CAM", ovr: 83, pot: 83, club: "Roma" },
+      { name: "Rayan Cherki", pos: "CAM", ovr: 82, pot: 89, club: "Lyon" },
+      { name: "Morgan Gibbs-White", pos: "CAM", ovr: 82, pot: 85, club: "Nottingham Forest" },
 
-      { name: "Lamine Yamal", pos: "RW", ovr: 89, club: "Barselona" },
-      { name: "Mohamed Salah", pos: "RW", ovr: 89, club: "Liverpool" },
-      { name: "Bukayo Saka", pos: "RW", ovr: 88, club: "Arsenal" },
-      { name: "Rodrygo", pos: "RW", ovr: 86, club: "Real Madrid" },
-      { name: "Ousmane Dembélé", pos: "RW", ovr: 86, club: "PSG" },
-      { name: "Michael Olise", pos: "RW", ovr: 85, club: "Bayern Münih" },
-      { name: "Phil Foden", pos: "RW", ovr: 87, club: "Manchester City" },
-      { name: "Leroy Sané", pos: "RW", ovr: 84, club: "Bayern Münih" },
-      { name: "Takefusa Kubo", pos: "RW", ovr: 83, club: "Real Sociedad" },
-      { name: "Iñaki Williams", pos: "RW", ovr: 83, club: "Athletic Bilbao" },
-      { name: "Barış Alper Yılmaz", pos: "RW", ovr: 81, club: "Galatasaray" },
-      { name: "Yunus Akgün", pos: "RW", ovr: 79, club: "Galatasaray" },
-      { name: "İrfan Can Kahveci", pos: "RW", ovr: 80, club: "Fenerbahçe" },
-      { name: "Vinícius Júnior", pos: "LW", ovr: 90, club: "Real Madrid" },
-      { name: "Raphinha", pos: "LW", ovr: 87, club: "Barselona" },
-      { name: "Khvicha Kvaratskhelia", pos: "LW", ovr: 87, club: "PSG" },
-      { name: "Nico Williams", pos: "LW", ovr: 86, club: "Athletic Bilbao" },
-      { name: "Luis Díaz", pos: "LW", ovr: 85, club: "Liverpool" },
-      { name: "Heung-Min Son", pos: "LW", ovr: 86, club: "Tottenham" },
-      { name: "Bradley Barcola", pos: "LW", ovr: 84, club: "PSG" },
-      { name: "Gabriel Martinelli", pos: "LW", ovr: 84, club: "Arsenal" },
-      { name: "Kenan Yıldız", pos: "LW", ovr: 82, club: "Juventus" },
-      { name: "Kerem Aktürkoğlu", pos: "LW", ovr: 82, club: "Benfica" },
-      { name: "Allan Saint-Maximin", pos: "LW", ovr: 81, club: "Fenerbahçe" },
-      { name: "Dušan Tadić", pos: "LW", ovr: 82, club: "Fenerbahçe" },
+      { name: "Lamine Yamal", pos: "RW", ovr: 89, pot: 95, club: "Barselona" },
+      { name: "Mohamed Salah", pos: "RW", ovr: 89, pot: 89, club: "Liverpool" },
+      { name: "Bukayo Saka", pos: "RW", ovr: 88, pot: 91, club: "Arsenal" },
+      { name: "Rodrygo", pos: "RW", ovr: 86, pot: 90, club: "Real Madrid" },
+      { name: "Ousmane Dembélé", pos: "RW", ovr: 86, pot: 87, club: "PSG" },
+      { name: "Michael Olise", pos: "RW", ovr: 85, pot: 89, club: "Bayern Münih" },
+      { name: "Phil Foden", pos: "RW", ovr: 87, pot: 91, club: "Manchester City" },
+      { name: "Leroy Sané", pos: "RW", ovr: 84, pot: 84, club: "Bayern Münih" },
+      { name: "Takefusa Kubo", pos: "RW", ovr: 83, pot: 86, club: "Real Sociedad" },
+      { name: "Iñaki Williams", pos: "RW", ovr: 83, pot: 83, club: "Athletic Bilbao" },
+      { name: "Barış Alper Yılmaz", pos: "RW", ovr: 81, pot: 84, club: "Galatasaray" },
+      { name: "Yunus Akgün", pos: "RW", ovr: 79, pot: 82, club: "Galatasaray" },
+      { name: "İrfan Can Kahveci", pos: "RW", ovr: 80, pot: 80, club: "Fenerbahçe" },
+      { name: "Vinícius Júnior", pos: "LW", ovr: 90, pot: 93, club: "Real Madrid" },
+      { name: "Raphinha", pos: "LW", ovr: 87, pot: 87, club: "Barselona" },
+      { name: "Khvicha Kvaratskhelia", pos: "LW", ovr: 87, pot: 90, club: "PSG" },
+      { name: "Nico Williams", pos: "LW", ovr: 86, pot: 90, club: "Athletic Bilbao" },
+      { name: "Luis Díaz", pos: "LW", ovr: 85, pot: 85, club: "Liverpool" },
+      { name: "Heung-Min Son", pos: "LW", ovr: 86, pot: 86, club: "Tottenham" },
+      { name: "Bradley Barcola", pos: "LW", ovr: 84, pot: 89, club: "PSG" },
+      { name: "Gabriel Martinelli", pos: "LW", ovr: 84, pot: 87, club: "Arsenal" },
+      { name: "Kenan Yıldız", pos: "LW", ovr: 82, pot: 89, club: "Juventus" },
+      { name: "Kerem Aktürkoğlu", pos: "LW", ovr: 82, pot: 83, club: "Benfica" },
+      { name: "Allan Saint-Maximin", pos: "LW", ovr: 81, pot: 81, club: "Fenerbahçe" },
+      { name: "Dušan Tadić", pos: "LW", ovr: 82, pot: 82, club: "Fenerbahçe" },
 
-      { name: "Kylian Mbappé", pos: "ST", ovr: 91, club: "Real Madrid" },
-      { name: "Erling Haaland", pos: "ST", ovr: 91, club: "Manchester City" },
-      { name: "Harry Kane", pos: "ST", ovr: 90, club: "Bayern Münih" },
-      { name: "Lautaro Martínez", pos: "ST", ovr: 89, club: "İnter" },
-      { name: "Robert Lewandowski", pos: "ST", ovr: 88, club: "Barselona" },
-      { name: "Antoine Griezmann", pos: "ST", ovr: 88, club: "Atletico Madrid" },
-      { name: "Julián Álvarez", pos: "ST", ovr: 86, club: "Atletico Madrid" },
-      { name: "Viktor Gyökeres", pos: "ST", ovr: 87, club: "Sporting Lizbon" },
-      { name: "Victor Osimhen", pos: "ST", ovr: 87, club: "Galatasaray" },
-      { name: "Mauro Icardi", pos: "ST", ovr: 83, club: "Galatasaray" },
-      { name: "Edin Džeko", pos: "ST", ovr: 82, club: "Fenerbahçe" },
-      { name: "Youssef En-Nesyri", pos: "ST", ovr: 82, club: "Fenerbahçe" },
-      { name: "Alexander Isak", pos: "ST", ovr: 86, club: "Newcastle United" },
-      { name: "Ollie Watkins", pos: "ST", ovr: 85, club: "Aston Villa" },
-      { name: "Dušan Vlahović", pos: "ST", ovr: 84, club: "Juventus" },
-      { name: "Marcus Thuram", pos: "ST", ovr: 85, club: "İnter" },
-      { name: "Victor Boniface", pos: "ST", ovr: 84, club: "Leverkusen" },
-      { name: "Serhou Guirassy", pos: "ST", ovr: 85, club: "Borussia Dortmund" },
-      { name: "Kai Havertz", pos: "ST", ovr: 84, club: "Arsenal" },
-      { name: "Darwin Núñez", pos: "ST", ovr: 83, club: "Liverpool" },
-      { name: "Dominic Solanke", pos: "ST", ovr: 82, club: "Tottenham" },
-      { name: "Artem Dovbyk", pos: "ST", ovr: 84, club: "Roma" },
-      { name: "Jonathan David", pos: "ST", ovr: 83, club: "Lille" },
-      { name: "Samu Omorodion", pos: "ST", ovr: 81, club: "Porto" },
-      { name: "Alexandre Lacazette", pos: "ST", ovr: 82, club: "Lyon" },
-      { name: "Chris Wood", pos: "ST", ovr: 80, club: "Nottingham Forest" },
-      { name: "Deniz Undav", pos: "ST", ovr: 82, club: "Stuttgart" },
-      { name: "Vangelis Pavlidis", pos: "ST", ovr: 81, club: "Benfica" }
+      { name: "Kylian Mbappé", pos: "ST", ovr: 91, pot: 94, club: "Real Madrid" },
+      { name: "Erling Haaland", pos: "ST", ovr: 91, pot: 94, club: "Manchester City" },
+      { name: "Harry Kane", pos: "ST", ovr: 90, pot: 90, club: "Bayern Münih" },
+      { name: "Lautaro Martínez", pos: "ST", ovr: 89, pot: 90, club: "İnter" },
+      { name: "Robert Lewandowski", pos: "ST", ovr: 88, pot: 88, club: "Barselona" },
+      { name: "Antoine Griezmann", pos: "ST", ovr: 88, pot: 88, club: "Atletico Madrid" },
+      { name: "Julián Álvarez", pos: "ST", ovr: 86, pot: 89, club: "Atletico Madrid" },
+      { name: "Viktor Gyökeres", pos: "ST", ovr: 87, pot: 88, club: "Sporting Lizbon" },
+      { name: "Victor Osimhen", pos: "ST", ovr: 87, pot: 89, club: "Galatasaray" },
+      { name: "Mauro Icardi", pos: "ST", ovr: 83, pot: 83, club: "Galatasaray" },
+      { name: "Edin Džeko", pos: "ST", ovr: 82, pot: 82, club: "Fenerbahçe" },
+      { name: "Youssef En-Nesyri", pos: "ST", ovr: 82, pot: 83, club: "Fenerbahçe" },
+      { name: "Alexander Isak", pos: "ST", ovr: 86, pot: 89, club: "Newcastle United" },
+      { name: "Ollie Watkins", pos: "ST", ovr: 85, pot: 85, club: "Aston Villa" },
+      { name: "Dušan Vlahović", pos: "ST", ovr: 84, pot: 87, club: "Juventus" },
+      { name: "Marcus Thuram", pos: "ST", ovr: 85, pot: 86, club: "İnter" },
+      { name: "Victor Boniface", pos: "ST", ovr: 84, pot: 87, club: "Leverkusen" },
+      { name: "Serhou Guirassy", pos: "ST", ovr: 85, pot: 85, club: "Borussia Dortmund" },
+      { name: "Kai Havertz", pos: "ST", ovr: 84, pot: 86, club: "Arsenal" },
+      { name: "Darwin Núñez", pos: "ST", ovr: 83, pot: 86, club: "Liverpool" },
+      { name: "Dominic Solanke", pos: "ST", ovr: 82, pot: 83, club: "Tottenham" },
+      { name: "Artem Dovbyk", pos: "ST", ovr: 84, pot: 86, club: "Roma" },
+      { name: "Jonathan David", pos: "ST", ovr: 83, pot: 86, club: "Lille" },
+      { name: "Samu Omorodion", pos: "ST", ovr: 81, pot: 88, club: "Porto" },
+      { name: "Alexandre Lacazette", pos: "ST", ovr: 82, pot: 82, club: "Lyon" },
+      { name: "Chris Wood", pos: "ST", ovr: 80, pot: 80, club: "Nottingham Forest" },
+      { name: "Deniz Undav", pos: "ST", ovr: 82, pot: 83, club: "Stuttgart" },
+      { name: "Vangelis Pavlidis", pos: "ST", ovr: 81, pot: 82, club: "Benfica" }
     ];
 
     const FORMATIONS = {
@@ -914,16 +931,16 @@
 
       let candidate = FC26_PLAYERS
         .filter(p => p.club.toLowerCase() === item.team.toLowerCase() && p.pos === posNorm)
-        .sort((a, b) => b.ovr - a.ovr)[0];
+        .sort((a, b) => b.pot - a.pot)[0];
 
       if (!candidate) {
         candidate = FC26_PLAYERS
           .filter(p => p.club.toLowerCase() === item.team.toLowerCase())
-          .sort((a, b) => b.ovr - a.ovr)[0];
+          .sort((a, b) => b.pot - a.pot)[0];
       }
 
       if (!candidate) {
-        candidate = { name: `${item.team} (${code})`, pos: posNorm, ovr: 82, club: item.team };
+        candidate = { name: `${item.team} (${code})`, pos: posNorm, ovr: 82, pot: 84, club: item.team };
       }
 
       const form = FORMATIONS[currentFormation];
@@ -988,7 +1005,7 @@
       drawWheel();
     }
 
-    // ==================== KADRO, YEDEK & REZERV MANTIĞI ====================
+    // ==================== KADRO, YEDEK & SOFİFA REZERV ====================
     function changeFormation() {
       currentFormation = document.getElementById("formationSelect").value;
       squadA = {};
@@ -1003,7 +1020,7 @@
       const allOptions = [
         ...starterSlots.map(s => ({ key: s.key, text: `İlk 11: ${s.label}` })),
         ...BENCH_SLOTS.map(s => ({ key: s.key, text: `Yedek: ${s.label}` })),
-        ...RESERVE_SLOTS.map(s => ({ key: s.key, text: `Rezerv: ${s.label}` }))
+        ...RESERVE_SLOTS.map(s => ({ key: s.key, text: `Rezerv (SoFIFA): ${s.label}` }))
       ];
       sel.innerHTML = allOptions.map(o => `<option value="${o.key}">${o.text}</option>`).join("");
       if (allOptions.length > 0) {
@@ -1059,8 +1076,61 @@
       if (!name) return;
 
       const slotKey = document.getElementById("targetSlotSelect").value;
-      assignPlayerToActiveSlot({ name, pos: slotKey, ovr, club: "Özel" });
+      assignPlayerToActiveSlot({ name, pos: slotKey, ovr, pot: Math.min(99, ovr + 3), club: "Özel" });
       nameInput.value = "";
+    }
+
+    function importFromSofifaLine() {
+      const input = document.getElementById("sofifaLineInput");
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      const nums = raw.match(/\b([5-9]\d)\b/g) || [];
+      const ovr = nums[0] ? Number(nums[0]) : 82;
+      const pot = nums[1] ? Number(nums[1]) : Math.max(ovr, 86);
+
+      const posMatch = raw.match(/\b(GK|CB|RB|LB|CDM|CM|CAM|RM|LM|RW|LW|ST|CF)\b/);
+      const pos = posMatch ? (posMatch[1] === "CF" ? "ST" : posMatch[1]) : "ST";
+
+      const namePart = raw
+        .replace(/\b(GK|CB|RB|LB|CDM|CM|CAM|RM|LM|RW|LW|ST|CF)\b/g, "")
+        .replace(/\b([5-9]\d)\b/g, "")
+        .trim()
+        .split(/\s{2,}|\t/)[0];
+
+      const name = (namePart || raw).slice(0, 32);
+      const isReserve = activeTargetSlot.startsWith("RES");
+      if (!isReserve) {
+        activeTargetSlot = "RES1";
+        document.getElementById("targetSlotSelect").value = "RES1";
+      }
+
+      assignPlayerToActiveSlot({ name, pos, ovr, pot, club: "SoFIFA 65+ POT" });
+      input.value = "";
+    }
+
+    // SoFIFA tm[0]=65 & col=pt&sort=desc potansiyel sıralamasıyla rezerv doldurma
+    function fillReserveFromSofifa(teamLetter) {
+      const targetSquad = teamLetter === "A" ? squadA : squadB;
+      const otherSquad = teamLetter === "A" ? squadB : squadA;
+      const usedNames = new Set([
+        ...Object.values(targetSquad).map(p => p.name),
+        ...Object.values(otherSquad).map(p => p.name)
+      ]);
+
+      const sofifaPool = FC26_PLAYERS
+        .filter(p => p.pot >= 65 && !usedNames.has(p.name))
+        .sort((a, b) => b.pot - a.pot);
+
+      for (const slot of RESERVE_SLOTS) {
+        const candidate = sofifaPool.find(p => slot.accept.includes(p.pos) && !usedNames.has(p.name))
+          || sofifaPool.find(p => !usedNames.has(p.name));
+        if (candidate) {
+          targetSquad[slot.key] = { ...candidate };
+          usedNames.add(candidate.name);
+        }
+      }
+      renderSquads();
     }
 
     function autoFillSquad(teamLetter) {
@@ -1071,13 +1141,12 @@
         ...Object.values(otherSquad).map(p => p.name)
       ]);
 
-      const allSlots = [
+      const starterAndBench = [
         ...FORMATIONS[currentFormation].rows.flat(),
-        ...BENCH_SLOTS,
-        ...RESERVE_SLOTS
+        ...BENCH_SLOTS
       ];
 
-      for (const slot of allSlots) {
+      for (const slot of starterAndBench) {
         if (targetSquad[slot.key]) continue;
         const pool = FC26_PLAYERS.filter(p => slot.accept.includes(p.pos) && !usedNames.has(p.name));
         if (pool.length > 0) {
@@ -1086,7 +1155,8 @@
           usedNames.add(pick.name);
         }
       }
-      renderSquads();
+
+      fillReserveFromSofifa(teamLetter);
     }
 
     function clearSquad(teamLetter) {
@@ -1103,14 +1173,15 @@
       return Math.round(sum / list.length);
     }
 
-    function renderBenchOrReserve(containerId, slotsArr, teamLetter, squadObj, accentClass) {
+    function renderBenchOrReserve(containerId, slotsArr, teamLetter, squadObj, accentClass, showPotBadge) {
       const box = document.getElementById(containerId);
       box.innerHTML = slotsArr.map(slot => {
         const p = squadObj[slot.key];
         const isFocused = activeTargetTeam === teamLetter && activeTargetSlot === slot.key;
+        const potVal = p ? (p.pot || Math.min(99, (p.ovr || 80) + 3)) : null;
         return `
           <button onclick="selectSlotFromPitch('${teamLetter}', '${slot.key}', '${slot.label}')"
-            class="rounded-xl p-2 text-left border transition flex flex-col justify-between min-h-[62px] ${
+            class="rounded-xl p-2 text-left border transition flex flex-col justify-between min-h-[66px] ${
               isFocused
                 ? "bg-slate-900 border-emerald-400 ring-2 ring-emerald-400/40"
                 : p
@@ -1121,7 +1192,7 @@
             ${
               p
                 ? `<div class="text-xs font-bold text-white truncate mt-0.5">${p.name}</div>
-                   <div class="text-[10px] text-amber-300 font-bold">${p.ovr} • ${p.club}</div>`
+                   <div class="text-[10px] text-amber-300 font-bold">${p.ovr} OVR${showPotBadge ? ` • ${potVal} POT` : ` • ${p.club}`}</div>`
                 : `<div class="text-[10px] text-slate-400 mt-0.5">+ Oyuncu Seç</div>`
             }
           </button>
@@ -1166,10 +1237,10 @@
     function renderSquads() {
       renderSinglePitch("pitchA", "A", squadA, "teamARating");
       renderSinglePitch("pitchB", "B", squadB, "teamBRating");
-      renderBenchOrReserve("benchA", BENCH_SLOTS, "A", squadA, "text-sky-300");
-      renderBenchOrReserve("reserveA", RESERVE_SLOTS, "A", squadA, "text-amber-300");
-      renderBenchOrReserve("benchB", BENCH_SLOTS, "B", squadB, "text-sky-300");
-      renderBenchOrReserve("reserveB", RESERVE_SLOTS, "B", squadB, "text-amber-300");
+      renderBenchOrReserve("benchA", BENCH_SLOTS, "A", squadA, "text-sky-300", false);
+      renderBenchOrReserve("reserveA", RESERVE_SLOTS, "A", squadA, "text-amber-300", true);
+      renderBenchOrReserve("benchB", BENCH_SLOTS, "B", squadB, "text-sky-300", false);
+      renderBenchOrReserve("reserveB", RESERVE_SLOTS, "B", squadB, "text-amber-300", true);
     }
 
     function renderPlayerPool() {
@@ -1196,14 +1267,14 @@
           return false;
         }
         return true;
-      }).sort((a, b) => b.ovr - a.ovr);
+      }).sort((a, b) => b.pot - a.pot);
 
       grid.innerHTML = filtered.map(p => `
         <button onclick='assignPlayerToActiveSlot(${JSON.stringify(p)})'
           class="bg-slate-950/90 hover:bg-slate-800 border border-white/10 hover:border-emerald-400/50 rounded-2xl p-3 text-left flex items-center justify-between gap-2 transition">
           <div class="min-w-0">
             <div class="text-xs font-extrabold text-white truncate">${p.name}</div>
-            <div class="text-[11px] text-slate-400 truncate">${p.club}</div>
+            <div class="text-[11px] text-slate-400 truncate">${p.club} • POT ${p.pot}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span class="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-bold text-slate-200">${p.pos}</span>
